@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentino Díaz Imbernon</title>
+<meta name="description" content="Early-career AI builder from Buenos Aires. AI agents, automations, a Python ML app and hackathon projects built with Claude and Claude Code.">
+<meta name="claude:search" content="Personal portfolio of an early-career AI builder. It lists projects built with Claude and Claude Code, from company AI agents and workflow automations to hackathon prototypes and a payments wallet, each with what was built and how. Teal and white page with an illustrated workflow diagram of an agent connecting chat, data and an ATM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a1b);--ink:light-dark(#14161a,#e8f1f0);--mut:light-dark(#4a5560,#9fb3b1);--teal:#0b5d63;--tealS:light-dark(#e3f0ef,#0e2e30);--acc:#ff6f59;--line:light-dark(#d7e2e1,#1d3c3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{background:var(--teal);color:#fff;padding:14px max(5vw,16px)}
+nav .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
+header{background:var(--teal);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800}
+header p{font-size:17px;max-width:60ch;margin:0 0 14px;color:#e6f2f1}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid #fff}
+.cta a.p{background:var(--acc);border-color:var(--acc);color:#14161a}
+.cta a:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.hero{width:100%;height:auto;display:block}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 8px}
+.lead{color:var(--mut);max-width:65ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--tealS);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:21px;line-height:1.2}
+.card.f{grid-column:1/-1;background:var(--teal);color:#fff}.card.f h3{font-size:clamp(24px,3vw,32px)}.card.f .meta{color:#cfe3e1}.card.f a.lnk{color:#e6f5c8!important}.card.f .tags span{background:transparent;border-color:rgba(255,255,255,.4)}
+.card .meta{font-size:14px;color:var(--mut)}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.card .claude{border-left:3px solid var(--acc);padding-left:10px;font-size:15px}
+.card a.lnk{font-weight:600;color:var(--teal)}
+:root[data-theme=dark] .card a.lnk{color:#7fd0c8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card a.lnk{color:#7fd0c8}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:8px}
+.how div{border-top:3px solid var(--teal);padding-top:12px}
+.how b{display:block;font-size:18px;margin-bottom:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:20px;margin-top:28px}
+.figs div{font-size:15px;color:var(--mut)}
+.figs strong{display:block;font-size:clamp(30px,4vw,44px);line-height:1.05;color:var(--ink)}
+.figs strong em{font-style:normal;color:var(--acc)}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:24px}
+.tl .m{font-size:13px;opacity:.8;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:4px}
+.tl .r{border-radius:6px;padding:6px 8px;font-size:13px;line-height:1.25;color:#14161a;background:#e6f5c8;overflow:hidden}
+.tl .r.a{background:#ff6f59}.tl .r.w{background:#fff}
+@media(max-width:700px){.tl{grid-template-columns:minmax(0,1fr)}.tl .m{display:none}.tl .r{grid-column:auto!important}}
+footer{background:var(--teal);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Valentino Díaz Imbernon</b><a href="#projects">Projects</a><a href="#year">2026</a><a href="#how">How I build</a><a href="#more">About</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap">
+  <div>
+    <h1>I turn messy business problems into AI agents people use every day.</h1>
+    <p>Early-career AI builder from Buenos Aires. At Red Link, one of Argentina's main payment networks, I shipped company-wide AI agents and workflow automations. I build with Claude and Claude Code every day, and I like hackathons.</p>
+    <p>B.S. in IT Management (UADE, 2026), finished in 5 semesters instead of 8.</p>
+    <p><strong>Currently:</strong> looking for my next role in AI, product or automation. Based in Buenos Aires, open to remote work or relocating.</p>
+    <div class="cta"><a class="p" href="#projects">See projects</a><a href="https://www.linkedin.com/in/valentinodiaz">LinkedIn</a></div>
+  </div>
+  <svg class="hero" viewBox="0 0 520 400" role="img" aria-label="Illustration: a chat window talks to an AI agent, which connects to an ERP database, a workflow and an ATM">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11767d"/><stop offset="1" stop-color="#0b5d63"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcecea"/></linearGradient>
+    </defs>
+    <rect x="0" y="0" width="520" height="400" rx="20" fill="url(#g1)"/>
+    <g stroke="#e6f5c8" stroke-width="3" fill="none" stroke-dasharray="6 7" opacity=".8">
+      <path d="M190 120 C 240 120, 230 200, 262 200"/>
+      <path d="M318 180 C 360 140, 380 110, 410 105"/>
+      <path d="M318 212 C 370 230, 380 300, 410 300"/>
+      <path d="M290 238 C 290 290, 230 320, 200 320"/>
+    </g>
+    <!-- chat window -->
+    <ellipse cx="110" cy="182" rx="88" ry="8" fill="#063a3e" opacity=".5"/>
+    <rect x="28" y="52" width="164" height="124" rx="12" fill="url(#g2)"/>
+    <rect x="28" y="52" width="164" height="24" rx="12" fill="#cfe3e1"/><rect x="28" y="64" width="164" height="12" fill="#cfe3e1"/>
+    <circle cx="42" cy="64" r="4" fill="#ff6f59"/><circle cx="54" cy="64" r="4" fill="#f5c26b"/><circle cx="66" cy="64" r="4" fill="#7fd0c8"/>
+    <rect x="42" y="88" width="104" height="22" rx="10" fill="#0b5d63"/>
+    <rect x="52" y="96" width="70" height="5" rx="2.5" fill="#e6f5c8"/>
+    <rect x="74" y="118" width="104" height="22" rx="10" fill="#ff6f59"/>
+    <rect x="84" y="126" width="80" height="5" rx="2.5" fill="#fff"/>
+    <rect x="42" y="148" width="80" height="18" rx="9" fill="#0b5d63"/>
+    <rect x="52" y="155" width="50" height="4" rx="2" fill="#e6f5c8"/>
+    <text x="110" y="200" text-anchor="middle" fill="#e6f5c8" font-size="13" font-family="Schibsted Grotesk,sans-serif">Employee asks</text>
+    <!-- agent core -->
+    <circle cx="290" cy="206" r="54" fill="#063a3e" opacity=".45"/>
+    <circle cx="290" cy="200" r="52" fill="#ff6f59"/>
+    <path d="M290 158 a42 42 0 0 1 0 84" fill="#e85c47"/>
+    <circle cx="290" cy="200" r="30" fill="#fff"/>
+    <g fill="#ff6f59"><circle cx="290" cy="182" r="5"/><circle cx="306" cy="192" r="5"/><circle cx="300" cy="212" r="5"/><circle cx="280" cy="212" r="5"/><circle cx="274" cy="192" r="5"/></g>
+    <circle cx="290" cy="200" r="6" fill="#0b5d63"/>
+    <text x="290" y="276" text-anchor="middle" fill="#fff" font-size="15" font-weight="800" font-family="Schibsted Grotesk,sans-serif">AI agent</text>
+    <!-- database -->
+    <g transform="translate(410 70)">
+      <ellipse cx="40" cy="74" rx="44" ry="7" fill="#063a3e" opacity=".5"/>
+      <path d="M0 14 v46 a40 12 0 0 0 80 0 v-46" fill="#dcecea"/>
+      <path d="M40 14 v58 a40 12 0 0 0 40 -12 v-46" fill="#c3dcd9"/>
+      <ellipse cx="40" cy="14" rx="40" ry="12" fill="#fff"/>
+      <path d="M0 36 a40 12 0 0 0 80 0" fill="none" stroke="#0b5d63" stroke-width="2"/>
+      <text x="40" y="96" text-anchor="middle" fill="#e6f5c8" font-size="13" font-family="Schibsted Grotesk,sans-serif">ERP data</text>
+    </g>
+    <!-- ATM -->
+    <g transform="translate(414 250)">
+      <ellipse cx="40" cy="106" rx="46" ry="7" fill="#063a3e" opacity=".5"/>
+      <rect x="0" y="0" width="80" height="104" rx="8" fill="#fff"/>
+      <rect x="44" y="0" width="36" height="104" rx="8" fill="#dcecea"/>
+      <rect x="10" y="12" width="60" height="34" rx="4" fill="#0b5d63"/>
+      <rect x="16" y="20" width="34" height="5" rx="2.5" fill="#e6f5c8"/><rect x="16" y="30" width="22" height="5" rx="2.5" fill="#7fd0c8"/>
+      <g fill="#9fb3b1"><rect x="12" y="54" width="10" height="7" rx="2"/><rect x="26" y="54" width="10" height="7" rx="2"/><rect x="40" y="54" width="10" height="7" rx="2"/><rect x="12" y="65" width="10" height="7" rx="2"/><rect x="26" y="65" width="10" height="7" rx="2"/><rect x="40" y="65" width="10" height="7" rx="2"/></g>
+      <rect x="14" y="84" width="52" height="6" rx="3" fill="#14161a"/>
+      <text x="40" y="128" text-anchor="middle" fill="#e6f5c8" font-size="13" font-family="Schibsted Grotesk,sans-serif">Payments</text>
+    </g>
+    <!-- workflow nodes -->
+    <g transform="translate(60 290)">
+      <rect x="0" y="10" width="42" height="42" rx="9" fill="#e6f5c8"/>
+      <rect x="60" y="10" width="42" height="42" rx="9" fill="#fff"/>
+      <rect x="120" y="10" width="42" height="42" rx="9" fill="#ff6f59"/>
+      <path d="M42 31 h18 M102 31 h18" stroke="#e6f5c8" stroke-width="3"/>
+      <path d="M12 31 l6 6 l12 -12" stroke="#0b5d63" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="81" y="80" text-anchor="middle" fill="#e6f5c8" font-size="13" font-family="Schibsted Grotesk,sans-serif">Automated workflow</text>
+    </g>
+  </svg>
+</div></header>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">Things I've built or led, most of them with Claude or Claude Code in the loop.</p>
+  <div class="grid" id="grid"></div>
+  <div class="figs">
+    <div><strong><em>USD 800K</em></strong>saved from a single IT vendor business case at Red Link</div>
+    <div><strong><em>~8 h</em></strong>saved per person per week with automated workflows at Red Link</div>
+    <div><strong>4</strong>hackathons in 2026</div>
+    <div><strong>51% <em>→</em> 59.8%</strong>ATM coverage with 20 well-placed terminals, from my ML model</div>
+  </div>
+</div></section>
+
+<section class="band" id="year" style="background:var(--teal);color:#fff"><div class="wrap">
+  <h2>2026 in one line: from student to shipping AI at a payments network</h2>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="how" style="background:var(--tealS)"><div class="wrap">
+  <h2>How I build with Claude</h2>
+  <p class="lead">My loop is the same whether it's a company agent or a weekend prototype.</p>
+  <div class="how">
+    <div><b>Start from the person</b>Talk to whoever has the problem, map their workflow and agree on what "done" looks like.</div>
+    <div><b>Prototype with Claude Code</b>Get a working version in hours, not weeks, and put it in front of users early.</div>
+    <div><b>Test it against reality</b>Check the answers against real cases, fix what breaks and write down what I learned.</div>
+    <div><b>Ship and measure</b>Roll it out, then track the hours saved or the decision it made easier.</div>
+  </div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+  <h2>Research, studies and certifications</h2>
+  <div class="how">
+    <div><b>AI adoption research</b>UADE, since 10/2026. Case studies on how Argentine companies adopt AI (MIAO model).</div>
+    <div><b>B.S. IT Management</b>UADE, 2026. An 8-semester program finished in 5, GPA 8/10 (Argentine scale). Admitted to UADE's MBA for Young Professionals.</div>
+    <div><b>Certifications</b>AI Product Manager (EducaciónIT), n8n Automation, Atlassian Agile Project Management and Business Agility, Lean Leadership (CertiProf).</div>
+    <div><b>Languages</b>Spanish (native), English (advanced, B2/C1), Portuguese (basic).</div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2 style="margin:0 0 6px">Let's talk</h2>valentinogonzalo.diaz@gmail.com</div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap"><a href="mailto:valentinogonzalo.diaz@gmail.com">Email</a><a href="https://www.linkedin.com/in/valentinodiaz">LinkedIn</a></div>
+</div></footer>
+
+<script>
+{
+const P=[
+ {t:"Where are Red Link ATMs missing in Buenos Aires?",m:"UADE Data Science · 08\u201311/2026 · Python ML app",d:"A Python pipeline that crosses where people live and move with where ATMs are, to tell Red Link where to add terminals. Shipped as a Streamlit app with interactive maps.",li:["Measured by walking the streets, only 51% of residents have a Link ATM within 500 m, against 64% for the competitor.","20 ATMs in the optimal spots lift coverage to 59.8%: 266K more residents.","Models picked with spatial nested cross-validation: Poisson + XGBoost ensemble (D\u00b2 0.57) and a Random Forest classifier (AUC 0.84).","A subway ridership forecast that misses by 8% a day, against 22% for repeating last year."],c:"Built with Claude Code.",tags:["Python","scikit-learn","XGBoost","GeoPandas","Streamlit"],l:"https://github.com/ValentinoDiaz0509/CienciaDeDatos"},
+ {t:"Company-wide AI agents",m:"Red Link · 2026 · Built and deployed",d:"Microsoft Copilot agents grounded in ERP data. Any employee gets answers and information in seconds instead of waiting on a colleague. Used across the whole company.",tags:["Microsoft Copilot","ERP","Prompt design"]},
+ {t:"Workflow automations",m:"Red Link · 2026 · Built",d:"Multi-step n8n and Power Automate workflows that chain REST APIs and internal systems. About 8 hours of manual work saved per person per week.",tags:["n8n","Power Automate","REST APIs"]},
+ {t:"Aparecé: AI visibility & GEO tracker",m:"Personal venture · 2026 · Beta",d:"A beta product that checks whether AI assistants mention a business when users ask for recommendations, helping brands measure and improve their visibility in generative search (GEO).",tags:["GEO","AI Search","Product","Beta"]},
+ {t:"HACKIOL: three features for an investing app",m:"IOL InvertirOnline hackathon · 12/2026 · Product lead",d:"Designed with my team three new features for IOL's app:",li:["Recurring subscriptions to ready-made portfolios of stocks, bonds and CEDEARs, with weights the user can adjust.","Manual buys with AI feedback based on the user's portfolio and the macro and micro context.","\u201cIdle money\u201d: invests unused balance, or suggests the best option (money market fund or repo) by yield."],tags:["AI feedback","Investing","Product"]},
+ {t:"SinVueltas Hackathon 30X",m:"Belo challenge · 11/2026",d:"Built a working web prototype for Belo's fintech challenge.",tags:["Web","Fintech"]},
+ {t:"Huawei ICT Competition 2026\u20132027",m:"Innovation track, LATAM · UADE team · 11/2026 \u2013 now",d:"Building a technology innovation proposal with my team: defining the problem, prioritizing ideas and shaping the pitch.",tags:["Innovation","Teamwork"]},
+ {t:"buddIA: HR agent",m:"UADE · 03\u201307/2026 · Project manager",d:"An LLM agent inside Slack and Microsoft Teams that answers HR questions. I owned scope, WBS, RACI, risk plan and acceptance tests for the Go/No-Go call, with a USD 53K budget tracked by earned value.",tags:["LLM agent","Slack","Teams"]},
+ {t:"Fluye: P2P digital wallet",m:"UADE, Data Engineering II · 08\u201312/2026 · Team",d:"Designed the data model and data solution for a peer-to-peer payments wallet.",tags:["Data modeling","Payments"]},
+ {t:"MBA Case Competition 2026",m:"UADE Business School · 11/2026 · Solo",d:"Solved a retail and logistics case on my own: financial diagnosis, debt restructuring plan and commercial measures on pricing, minimum order and shipping.",tags:["Strategy","Finance"]}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"'"}[c]));
+document.getElementById('grid').innerHTML=P.map((p,i)=>`<article class="card${i?'':' f'}"><h3>${e(p.t)}</h3><div class="meta">${e(p.m)}</div><p>${e(p.d)}</p>${p.li?`<ul>${p.li.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:''}${p.c?`<p class="claude">${e(p.c)}</p>`:''}${p.l?`<a class="lnk" href="${e(p.l)}">View code on GitHub</a>`:''}<div class="tags">${p.tags.map(x=>`<span>${e(x)}</span>`).join('')}</div></article>`).join('');
+const T=[["Red Link: AI agents and automations",4,12,"a"],["buddIA, LLM agent",3,7,""],["ATM ML app",8,11,"w"],["Fluye, P2P wallet",8,12,""],["AI adoption research",10,12,""],["SinVueltas hackathon",11,11,"w"],["Huawei ICT",11,12,""],["MBA case",11,11,"a"],["HACKIOL",12,12,"w"],["Aparecé (beta)",11,12,"a"],["Graduated",12,12,"a"]];
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+document.getElementById('tl').innerHTML=M.map(m=>`<div class="m">${m}</div>`).join('')+T.map(([n,a,b,c])=>`<div class="r ${c}" style="grid-column:${a}/${b+1}">${e(n)}</div>`).join('');
+}
+</script>
+</body>
+</html>
