@@ -29,6 +29,10 @@
    "destination": "/index.html"
   },
   {
+   "source": "/hallucinated",
+   "destination": "/index.html"
+  },
+  {
    "source": "/evals",
    "destination": "/index.html"
   },

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funded or Hallucinated</title>
+<meta name="description" content="Ten startup pitches, one minute. Some are real companies, some were made up by an AI. Claude played the same cards.">
+<meta name="theme-color" content="#58c4c0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#58c4c0;--sand:#f3c88f;--dune:#e2a868;--red:#c9213a;--deep:#8e1327;--ink:#1d1a2b;--lit:#fff9e6;--sun:#ffd640}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:4px}
+button,.btn{font:800 19px/1.1 Archivo,system-ui,sans-serif;color:inherit;cursor:pointer}
+:is(a,button,summary):focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.band{padding-inline:max(16px,calc((100% - 1060px)/2))}
+h2:focus{outline:0}
+/* scene */
+.game{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(10px,2.4vh,26px) 16px 26px;overflow:clip;isolation:isolate}
+.land{position:absolute;inset:auto 0 0;width:100%;height:46%;z-index:-2;display:block}
+.sunny{position:absolute;z-index:-3;right:7%;top:5%;width:clamp(90px,15vw,190px);aspect-ratio:1;border-radius:50%;background:var(--sun)}
+/* the sign */
+.sign{position:relative;width:min(100%,780px)}
+.posts{position:absolute;z-index:-1;inset:60px 16% -70vh;border:solid #6d5a63;border-width:0 clamp(12px,2vw,20px);box-shadow:inset 5px 0 #8b767f}
+.top{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:94%;margin:0 auto -10px;position:relative;z-index:2;background:var(--sun);border:5px solid var(--ink);border-radius:16px;padding:7px 22px 5px;transform:rotate(-1.6deg)}
+.top h1{font:400 clamp(28px,5.6vw,46px)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em}
+.box{background:var(--red);border-radius:20px;padding:clamp(12px,2vw,20px);box-shadow:0 10px 0 var(--deep);position:relative}
+.bulbs{position:absolute;inset:0;border-radius:20px;border:clamp(12px,2vw,20px) solid transparent;pointer-events:none}
+.bulbs i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#ff9e8f;transition:background .2s}
+.lit .bulbs i{background:var(--sun);box-shadow:0 0 0 3px #ffd64055}
+.panel{--r:58px;position:relative;height:calc(var(--rows,4)*var(--r));background:repeating-linear-gradient(var(--lit) 0 calc(var(--r) - 5px),#d9cfb2 calc(var(--r) - 5px) calc(var(--r) - 3px),#f1e9cf calc(var(--r) - 3px) var(--r));border-radius:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;font:400 calc(var(--r)*.94)/var(--r) "Bebas Neue",Impact,sans-serif;padding-inline:10px}
+.panel p{letter-spacing:.012em}.final .w{display:block}
+.panel .w{display:inline-block;white-space:nowrap}
+.panel b{display:inline-block;font-weight:400;transform:rotate(var(--t,0deg));transform-origin:50% 8%}
+.in b{animation:hang .28s calc(var(--d)*1ms) backwards}
+@keyframes hang{from{opacity:0;transform:translateY(-.5em) rotate(-9deg)}}
+.fell b.x{transition:transform .5s cubic-bezier(.4,1.7,.6,1);transform:rotate(var(--f))}
+.stamp{position:absolute;right:6px;bottom:-14px;z-index:3;font:400 clamp(30px,6.4vw,54px)/1 "Bebas Neue",Impact,sans-serif;padding:9px 18px 4px;border-radius:10px;transform:rotate(-5deg);background:var(--ink);color:var(--sun);box-shadow:0 0 0 4px var(--lit)}
+.stamp.no{background:var(--red);color:#fff}
+/* score strip hanging under the sign */
+.strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;background:var(--ink);color:#fff;border-radius:0 0 14px 14px;margin:10px 4% 0;padding:10px 16px}
+.lane{display:grid;grid-template-columns:58px minmax(0,1fr) 26px;gap:8px;align-items:center;font-size:15px;font-weight:600}
+.lane ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.lane li{height:15px;border-radius:4px;background:#4a4560}
+.lane li.y{background:#7fe0a8}.lane li.n{background:#ff6f61;transform:scaleY(.45)}
+.lane b{text-align:right}
+.lanes{display:grid;gap:5px}
+.clock{text-align:center;font:400 46px/1 "Bebas Neue",Impact,sans-serif;color:var(--sun);min-width:64px}
+.clock small{display:block;font:600 13px/1.1 Archivo,sans-serif;color:#fff}
+.clock.low{color:#ff8f80}
+/* under the sign */
+.under{width:min(100%,700px);margin-top:16px;display:grid;gap:12px}
+.how{text-align:center;font-weight:600;font-size:18px;line-height:1.35;background:var(--sky);border-radius:12px;padding:6px 14px;justify-self:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two button,.go{min-height:72px;border:5px solid var(--ink);border-radius:18px;background:var(--lit);box-shadow:0 7px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.two button{font:400 34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em}
+#fake{background:var(--red);color:#fff}
+:is(.two button,.go):hover{transform:translateY(2px);box-shadow:0 5px 0 var(--ink)}
+:is(.two button,.go):active{transform:translateY(7px);box-shadow:0 0 0 var(--ink)}
+.go{background:var(--sun);padding:0 28px;min-height:58px}
+.told{background:var(--lit);border:5px solid var(--ink);border-radius:18px;padding:14px 18px 18px;display:grid;gap:8px}
+.told h2{font-size:22px;line-height:1.2;font-weight:800}
+.told .cl{font-weight:600}
+.told .go{margin-top:4px;width:100%}
+.yes{font-weight:800}
+/* end */
+.end{background:var(--lit);border:5px solid var(--ink);border-radius:18px;padding:18px;display:grid;gap:14px}
+.end h2{font-size:26px;line-height:1.15;font-weight:800}
+.share{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.row :is(button,.btn){flex:1 1 150px;min-height:54px;border-radius:14px;border:3px solid var(--ink);background:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 14px;font-size:17px;text-align:center}
+.row .go{border-width:3px;background:var(--sun);box-shadow:none}.row .go:hover{box-shadow:none}
+.recap{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.recap li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid #c9bf9f;line-height:1.35}
+.recap i{width:18px;height:18px;border-radius:5px;margin-top:3px;background:#22a565}.recap .n i{background:var(--red);height:8px;margin-top:8px}
+.recap span{font-size:15px}
+/* below */
+.lab{background:var(--ink);color:#fff;padding-block:clamp(44px,7vw,88px);display:grid;gap:clamp(44px,6vw,76px)}
+.lab h2{font:400 clamp(38px,6.4vw,72px)/.98 "Bebas Neue",Impact,sans-serif;text-wrap:balance;max-width:17em}
+.lab p{max-width:62ch;margin-top:14px;font-size:18px}
+.lab :focus-visible{outline-color:var(--sun)}
+.dots{display:grid;gap:4px;margin-top:22px}
+.dots i{aspect-ratio:1;border-radius:3px;background:var(--sky)}
+#d120{grid-template-columns:repeat(24,minmax(0,1fr))}#d120 .k{background:var(--red)}
+#d400{grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}#d400 .k{background:var(--sun)}
+.key{font-size:15px!important;margin-top:10px!important}
+.key i{display:inline-block;width:13px;height:13px;border-radius:3px;background:var(--c);margin:0 6px -1px 0}.key i+i{margin-left:14px}.key span{margin-right:18px;white-space:nowrap}
+details{margin-top:18px;border-top:1px solid #59536f;border-bottom:1px solid #59536f}
+summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:48px}
+details ul{padding:0 0 16px;list-style:none;display:grid;gap:8px}
+.lims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:20px}
+.lims h3{font-size:19px;line-height:1.25}.lims p{margin-top:4px;font-size:17px;color:#dcd8e8}
+footer{background:var(--sand);padding-block:26px;font-size:15px}
+footer p{max-width:80ch}footer p+p{margin-top:8px}
+@media(max-width:600px){.panel{--r:46px}.lims{grid-template-columns:minmax(0,1fr)}.how{font-size:16px}#d120{grid-template-columns:repeat(15,minmax(0,1fr))}#d400{grid-template-columns:repeat(25,minmax(0,1fr))}.strip{margin-inline:2%;padding-inline:12px;gap:4px 10px}.lane{grid-template-columns:50px minmax(0,1fr) 22px}}
+@media(max-height:700px){.panel{--r:42px}.top h1{font-size:30px}.under{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.in b{animation:none}.fell b.x,.bulbs i,button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="game" id="game" aria-label="Game">
+<div class="sunny" aria-hidden="true"></div>
+<svg class="land" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 190h90l26-96h150l22 60h86l18 36h250l30-70h190l24 40h96l14 30h204v230H0z" fill="#d9825f"/><path d="M116 94h150l22 60-40-14-30 50h-40l-20-60-42 60H90z" fill="#c06a4b"/><path d="M672 120h190l24 40-60-8-26 38h-50l-20-40-40 40h-48z" fill="#c06a4b"/>
+<path d="M0 216q200-46 440-16t420-8 340 14v214H0z" fill="#f3c88f"/><path d="M0 300q300-60 620-22t580-26v168H0z" fill="#e2a868"/>
+<path d="M470 420 588 262h24l118 158z" fill="#55495c"/><path d="m592 420 5-60h6l5 60zm6-78 1-36h3l1 36zm2-48v-18h1l1 18z" fill="#ffd640"/>
+<g fill="#2f7a5a"><path d="M150 372V214q0-20 18-20t18 20v158z"/><path d="M186 300h26q14 0 14-14v-32q0-13-12-13t-12 13v20h-16zM150 276h-20q-12 0-12-12v-26q0-12-11-12t-11 12v34q0 26 26 26h28z"/><path d="M1052 344V226q0-15 14-15t14 15v118zM1080 288h18q10 0 10-10v-22q0-10 9-10t9 10v30q0 20-20 20h-26z"/></g>
+<path d="M186 214v158h-10V214q0-12-6-20 16 2 16 20zM1080 226v118h-8V226q0-9-5-15 13 1 13 15z" fill="#235f46"/>
+</svg>
+<div class="sign" id="sign">
+<div class="posts" aria-hidden="true"></div>
+<div class="top"><h1>Funded or Hallucinated?</h1></div>
+<div class="box"><div class="bulbs" id="bulbs" aria-hidden="true"></div>
+<div class="panel" id="panel"><p id="pitch"></p></div>
+<div class="stamp" id="stamp" hidden></div></div>
+<div class="strip">
+<div class="lanes"><div class="lane"><span>You</span><ol id="l-you" aria-hidden="true"></ol><b id="s-you">0</b></div><div class="lane"><span>Claude</span><ol id="l-cl" aria-hidden="true"></ol><b id="s-cl">0</b></div></div>
+<div class="clock" id="clock"><span id="secs">60</span><small>seconds</small></div>
+</div>
+</div>
+<div class="under">
+<p class="how" id="how">Ten startup pitches. Some are real companies, some were made up by an AI. The clock starts with your first answer and stops while you read.</p>
+<div class="two" id="two"><button id="fake" type="button">Made up</button><button id="real" type="button">It's real</button></div>
+<div class="told" id="told" hidden><h2 id="t-h" tabindex="-1"></h2><p id="t-w"></p><p class="cl" id="t-c"></p><button class="go" id="next" type="button">Next pitch</button></div>
+<div class="end" id="end" hidden>
+<h2 id="e-h" tabindex="-1"></h2><p id="e-p"></p>
+<p class="share" id="share"></p>
+<div class="row"><button id="again" class="go" type="button">Play again</button><button id="copy" type="button">Copy result</button><a class="btn" id="post" href="https://x.com/intent/post" target="_blank" rel="noopener">Post on X</a></div>
+<h3>Your ten pitches</h3><ul class="recap" id="recap"></ul>
+</div>
+<p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</div>
+</section>
+
+<section class="lab band" id="how-it-was-made">
+<div><h2>I had 120 startups invented. 56 were already taken.</h2>
+<p>Every invented pitch was searched by name and by idea before it could go on the sign. Almost half were too close to something real, so they went in the bin. There's already an additive that stops asphalt from smelling, and a cloud kitchen for dogs in Chennai.</p>
+<div class="dots" id="d120" role="img" aria-label="120 squares, 56 of them red"></div>
+<p class="key"><span><i style="--c:var(--red)"></i>56 too close to something real</span><span><i style="--c:var(--sky)"></i>64 that survived. 40 are in the game.</span></p></div>
+
+<div><h2>Claude is annoyingly good at this</h2>
+<p>My first 40 fakes were funnier. Claude got all 80 cards right, twice, so I swapped 17 fakes for duller ones and brought in 31 stranger real companies. Some of the new fakes earned their place by fooling it in trial runs. Then five fresh copies of Claude played the final 80 cards from the pitch alone, with no searching. They got 383 of 400 right.</p>
+<div class="dots" id="d400" role="img" aria-label="400 squares, 17 of them yellow"></div>
+<p class="key"><span><i style="--c:var(--sky)"></i>383 right</span><span><i style="--c:var(--sun)"></i>17 wrong. 13 of those were fakes it believed.</span></p>
+<p>In each round you play against one of those five games, picked at random. Its answers were recorded before you got here.</p>
+<details><summary>Spoilers: the pitches that fooled Claude</summary><ul id="fooled"></ul></details></div>
+
+<div><h2>What this doesn't prove</h2>
+<div class="lims">
+<div><h3>Claude may know the companies</h3><p>They have public pages. It could name only 5 of the 40, but it may half remember others.</p></div>
+<div><h3>It may be spotting its own style</h3><p>An AI wrote the fakes and the same AI judged them. Fakes written by people could be harder.</p></div>
+<div><h3>I don't know how people do</h3><p>Nobody has been measured. The page saves nothing and sends nothing, so I won't find out from here.</p></div>
+<div><h3>A fake could exist somewhere</h3><p>A search can miss a small company. If you find one, <a href="https://x.com/valentinoodiaz" target="_blank" rel="noopener">tell me on X</a> and I'll take it down from the sign.</p></div>
+</div></div>
+</section>
+</main>
+<footer class="band"><p>Made by <a href="https://valentino-diaz.vercel.app" target="_blank" rel="noopener">Valentino Díaz</a> in Buenos Aires.</p><p>The real pitches are quoted from Y Combinator's public company directory, from copies dated November 24 to December 31, 2026. They may have changed since. Real Fake, by the fund Felicis, played with a similar idea in 2024. This game isn't affiliated with Y Combinator or with any company in it.</p></footer>
+
+<script src="cards.js"></script>
+<script>
+{
+const SITE='https://valentino-diaz.vercel.app/funded/';
+const $=i=>document.getElementById(i), N=10, SECS=60, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+/* a round is fully decided by its code: which ten cards, in which order, and which of Claude's five games */
+const deal=code=>{const r=rng(code), pick=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const k=3+Math.floor(r()*5), ids=[...CARDS.keys()], real=pick(ids.filter(i=>CARDS[i].real)).slice(0,k), fake=pick(ids.filter(i=>!CARDS[i].real)).slice(0,N-k);
+  return{code,ids:pick([...real,...fake]),run:Math.floor(r()*5)}};
+const seen=new Set, fresh=()=>{let best,low=99;for(let i=0;i<80&&low;i++){const d=deal(Math.random().toString(36).slice(2,6).padEnd(4,'0')),n=d.ids.filter(x=>seen.has(x)).length;if(n<low){low=n;best=d}}if(low>5)seen.clear();return best};
+
+let R,at,you,left,tick,shown,streak=0,bestStreak=0,rounds=0;
+/* sign */
+const letters=(text,cls)=>{const r=rng(text);let d=0;const p=$('pitch');
+  p.innerHTML=text.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<b style="--t:${(r()*3-1.5).toFixed(1)}deg;--f:${(r()<.5?-1:1)*(15+r()*13)|0}deg;--d:${d+=9}">${esc(c)}</b>`).join('')}</span>`).join(' ');
+  $('panel').className='panel '+(cls||'');$('panel').setAttribute('role','img');$('panel').setAttribute('aria-label',text);fit()};
+const fit=()=>{const el=$('panel'),p=$('pitch');el.style.removeProperty('--r');el.style.removeProperty('--rows');const base=parseFloat(getComputedStyle(el).getPropertyValue('--r')),H=base*4;
+  for(const rows of[3,4,5,6]){const r=Math.floor(H/rows);el.style.setProperty('--r',r+'px');el.style.setProperty('--rows',rows);const wide=[...p.children].some(w=>w.offsetWidth>p.clientWidth);if(!wide&&p.offsetHeight<=rows*r+2){if(Math.round(p.offsetHeight/r)%2!==rows%2)p.style.transform='translateY('+(-r/2)+'px)';else p.style.transform='';break}}};
+const drop=()=>{const b=[...$('pitch').querySelectorAll('b')].filter(x=>/\w/.test(x.textContent)),r=rng($('pitch').textContent+'x');for(let i=0;i<Math.min(3,b.length/6);i++)b[Math.floor(r()*b.length)].classList.add('x');$('panel').classList.add('fell')};
+const lanes=()=>{const cl=you.map((_,i)=>CARDS[R.ids[i]].c[R.run]===+CARDS[R.ids[i]].real);
+  const li=(a)=>Array.from({length:N},(_,i)=>`<li class="${a[i]===undefined?'':a[i]?'y':'n'}"></li>`).join('');
+  $('l-you').innerHTML=li(you);$('l-cl').innerHTML=li(cl);$('s-you').textContent=you.filter(Boolean).length;$('s-cl').textContent=cl.filter(Boolean).length;return cl};
+const clock=()=>{const s=Math.max(0,Math.ceil(left/1000));$('secs').textContent=s;$('clock').classList.toggle('low',s<=10)};
+const stop=()=>{if(tick){clearInterval(tick);tick=0;left-=Date.now()-shown}};
+const start=()=>{shown=Date.now();const from=left;tick=setInterval(()=>{const l=from-(Date.now()-shown);$('secs').textContent=Math.max(0,Math.ceil(l/1000));$('clock').classList.toggle('low',l<=10000);if(l<=0){stop();left=0;finish()}},100)};
+const show=i=>['two','told','end'].forEach(x=>$(x).hidden=x!==i);
+
+const begin=d=>{R=d;at=0;you=[];left=SECS*1000;clock();lanes();rounds++;$('how').hidden=rounds>1&&!R.sent;if(R.sent)$('how').textContent='Same ten pitches as the person who sent you this. Some are real companies, some were made up by an AI. The clock starts with your first answer.';card()};
+const card=()=>{$('sign').classList.remove('lit');$('stamp').hidden=true;letters(CARDS[R.ids[at]].p,'in');show('two');if(at)start()};
+const answer=real=>{if($('two').hidden)return;stop();clock();const id=R.ids[at],c=CARDS[id],ok=real===c.real;you.push(ok);seen.add(id);streak=ok?streak+1:0;bestStreak=Math.max(bestStreak,streak);$('how').hidden=true;
+  const cl=lanes()[at],text=c.q.toUpperCase().replace(/\.$/,'');letters(text);if(c.real)$('sign').classList.add('lit');else calm?0:requestAnimationFrame(()=>requestAnimationFrame(drop));
+  $('stamp').textContent=c.real?'Real':'Made up';$('stamp').className='stamp'+(c.real?'':' no');$('stamp').hidden=false;
+  const verdict=ok?(streak>2?`Right, ${streak} in a row.`:'Right.'):(c.real?'Wrong. It exists.':'Wrong. An AI made it up.');
+  $('t-h').textContent=verdict;
+  $('t-w').innerHTML=c.real?`<b>${esc(c.n)}</b> (${esc(c.b)}). ${esc(c.w)} <a href="${esc(c.u)}" target="_blank" rel="noopener">See it in YC's directory</a>`:`<b>${esc(c.n)}</b> is invented. The closest real thing I found: ${esc(c.w)}`;
+  $('t-c').textContent=cl?(ok?'Claude got it too.':'Claude got it.'):(ok?'It fooled Claude.':'It fooled Claude too.');
+  $('next').textContent=at===N-1?'See your score':'Next pitch';show('told');$('live').textContent=verdict+' '+(c.real?'Real.':'Made up.');$('next').focus({preventScroll:true})};
+const next=()=>{at++;at<N?card():finish()};
+const finish=()=>{stop();clock();const out=you.length<N,cl0=you.length;while(you.length<N)you.push(false);const cl=lanes(),y=you.filter(Boolean).length,k=cl.filter(Boolean).length;
+  $('sign').classList.toggle('lit',y>=k);$('stamp').hidden=true;letters(`YOU\u00a0${y} CLAUDE\u00a0${k}`,'final');
+  $('e-h').textContent=y>k?'You beat Claude. Few pitches fool it, and you caught one.':y===k?'You tied with Claude.':y>=8?'Good nose. Claude was still better.':y>=5?'The startup world is hard to parody.':'The real ones are the strange ones.';
+  $('e-p').textContent=(out?`Time ran out after ${cl0}, so the rest count as misses. `:'')+(bestStreak>2?`Best streak so far: ${bestStreak}.`:'');$('e-p').hidden=!$('e-p').textContent;
+  const played=R.ids.slice(0,cl0),miss=played.map((id,i)=>[CARDS[id],you[i]]).filter(x=>!x[1]).map(x=>x[0]),m=miss.find(c=>c.real)||miss[0];
+  const link=SITE?SITE+'#'+R.code:'';
+  const txt=`Funded or Hallucinated: ${y}/10. Claude got ${k}/10 on the same startups.\n${you.map(b=>b?'🟩':'🟥').join('')}\n${m?(m.real?`I swore "${m.q.replace(/\.$/,'')}" was made up. It's real.`:`I believed in "${m.q.replace(/\.$/,'')}". An AI made it up.`):'Nothing got past me.'}${link?'\n'+link:''}`;
+  $('share').textContent=txt;$('post').href='https://x.com/intent/post?text='+encodeURIComponent(txt);$('copy').textContent='Copy result';
+  $('recap').innerHTML=R.ids.map((id,i)=>{const c=CARDS[id];return`<li class="${you[i]?'y':'n'}"><i role="img" aria-label="${you[i]?'Right':'Wrong'}"></i><div><b>${esc(c.q)}</b><br><span>${c.real?`Real: <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a>`:'Made up'}</span></div></li>`}).join('');
+  show('end');$('e-h').focus({preventScroll:true})};
+$('real').onclick=()=>answer(true);$('fake').onclick=()=>answer(false);$('next').onclick=next;
+$('again').onclick=()=>{begin(fresh());$('game').scrollIntoView({behavior:calm?'auto':'smooth'})};
+$('copy').onclick=()=>{const t=$('share').textContent;const done=()=>$('copy').textContent='Copied',no=()=>{const r=document.createRange();r.selectNodeContents($('share'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Select and copy'};try{navigator.clipboard.writeText(t).then(done,no)}catch{no()}};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||$('two').hidden)return;if(e.key==='ArrowLeft'){e.preventDefault();answer(false)}if(e.key==='ArrowRight'){e.preventDefault();answer(true)}});
+addEventListener('resize',fit);document.fonts?.ready.then(fit);
+/* bulbs */
+{const b=[];for(let i=0;i<=16;i++){b.push([i/16*100,0],[i/16*100,100])}for(let i=1;i<6;i++){b.push([0,i/6*100],[100,i/6*100])}
+$('bulbs').innerHTML=b.map(([x,y])=>`<i style="left:calc(${x}% + ${x===0?-9:x===100?9:0}px);top:calc(${y}% + ${y===0?-9:y===100?9:0}px)"></i>`).join('')}
+/* the numbers below the game come from the same recorded answers */
+const wrong=CARDS.flatMap(c=>c.c.map(a=>a!==+c.real));
+$('d400').innerHTML=wrong.sort((a,b)=>a-b).map(w=>`<i${w?' class="k"':''}></i>`).join('');
+$('d120').innerHTML=Array.from({length:120},(_,i)=>`<i${i<56?' class="k"':''}></i>`).join('');
+$('fooled').innerHTML=CARDS.map(c=>[c,c.c.filter(a=>a!==+c.real).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<li><b>${esc(c.q)}</b> ${c.real?'Real':'Made up'}. Wrong in ${n} of 5 games.</li>`).join('');
+const h=location.hash.slice(1),d=/^[0-9a-z]{4}$/.test(h)?{...deal(h),sent:true}:fresh();begin(d);
+}
+</script>
+</body>
+</html>
