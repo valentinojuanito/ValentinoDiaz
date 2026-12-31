@@ -25,6 +25,10 @@
    "destination": "/index.html"
   },
   {
+   "source": "/alfajor",
+   "destination": "/index.html"
+  },
+  {
    "source": "/evals",
    "destination": "/index.html"
   },

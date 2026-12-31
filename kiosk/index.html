@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The alfajor standard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;800&family=Gochi+Hand&family=Grenze+Gotisch:wght@600;800&display=swap">
+<style>
+:root{--ink:#1d1420;--red:#c4202f;--sky:#84cdea;--tile:#f5c437;--paper:#fff8e3;--blue:#1c3f94}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:16px/1.5 Chivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.board{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,72px)}h2{font-size:clamp(34px,4.6vw,52px)}
+h3{margin:0;font-size:18px;line-height:1.25}p{margin:0;max-width:66ch}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{min-height:46px;padding:8px 20px;border:2px solid var(--ink);border-radius:8px;background:var(--red);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+
+/* street */
+#street{background:var(--sky);padding:clamp(20px,3vw,36px) max(3vw,14px) 0;transition:background .5s;position:relative;overflow:hidden}
+#street.hot{background:#ffb36b}#street.rain{background:#9fb4c4}#street.cut{background:#6f7f9c}
+.top{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:end;justify-content:space-between}
+.top>div:first-child{flex:1 1 440px}.top p{font-size:clamp(16px,1.6vw,19px);margin-top:10px;max-width:54ch}
+.price{flex:none;background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px 12px;line-height:1.2}
+.price b{display:block;font-size:34px;font-variant-numeric:tabular-nums;color:#ffd84f}.price span{font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:18px 0 10px}
+.ctl input[type=range]{flex:1 1 220px;height:44px;accent-color:var(--red)}
+#dayl{font-weight:800;font-size:20px;width:5.2em;font-variant-numeric:tabular-nums}
+.seg{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;min-height:42px;padding:0 14px;font-weight:600}.seg button+button{border-left:2px solid var(--ink)}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#news{min-height:3em;font-weight:600;max-width:none}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(10px,1.6vw,22px);padding-bottom:24px;position:relative;z-index:1}
+.kiosk::before{content:"";pointer-events:none;position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:-14px;height:44px;background:repeating-linear-gradient(90deg,#0002 0 2px,#0000 2px 26px),repeating-linear-gradient(0deg,#0002 0 2px,#0000 2px 14px),var(--tile);border:solid var(--ink);border-width:4px 0 3px}
+.kiosk{display:flex;flex-direction:column;border:0;background:none;padding:0;text-align:center;position:relative}
+.board{background:var(--c);color:var(--l,#fff);border:3px solid var(--ink);border-radius:14px 14px 0 0;margin:0 5px;padding:5px 3px 8px;font-size:clamp(23px,2.5vw,31px);box-shadow:inset 0 0 0 3px #ffd84f;white-space:nowrap;overflow:hidden}
+.board small{display:block;font:600 13px/1.1 Chivo,sans-serif;margin-top:3px}
+.awn{height:26px;border:3px solid var(--ink);border-radius:5px 5px 0 0;background:repeating-linear-gradient(90deg,var(--c) 0 22px,#fff 22px 44px);position:relative;z-index:1}
+.awn::after{content:"";position:absolute;left:0;right:0;top:100%;height:11px;background:radial-gradient(circle at 11px 0,var(--c) 9px,var(--ink) 9px 11px,#0000 11.5px) 0 0/44px 11px,radial-gradient(circle at 11px 0,#fff 9px,var(--ink) 9px 11px,#0000 11.5px) 22px 0/44px 11px}
+.win{position:relative;margin:0 7px;border:3px solid var(--ink);border-width:0 3px;background:#4b2b27;overflow:hidden;aspect-ratio:26/17}
+.win svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cut .win svg{filter:brightness(.45)}
+.shut{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#8d97a3 0 9px,#69727e 9px 11px);display:grid;place-content:center;transform:translateY(-101%);transition:transform .7s cubic-bezier(.5,0,.8,1)}
+.shut b{background:var(--red);color:#fff;padding:4px 12px;border:2px solid var(--ink);transform:rotate(-5deg)}
+.kiosk.closed .shut{transform:none}
+.base{flex:1;display:flex;flex-direction:column;gap:8px;background:var(--c);color:var(--l,#fff);border:3px solid var(--ink);border-radius:0 0 6px 6px;padding:10px 8px 10px}
+.sign{flex:1;display:grid;place-content:center;min-height:86px;background:#fffdf2;color:#24305e;font:19px/1.1 "Gochi Hand",cursive;padding:8px;transform:rotate(-1deg);box-shadow:1px 2px 0 #0005;overflow-wrap:anywhere}
+.sign.type{font:600 14px/1.3 Chivo,sans-serif;color:var(--ink)}
+.w b{font-size:clamp(23px,2.4vw,31px);line-height:1;font-variant-numeric:tabular-nums;display:block}.w{font-size:14px;line-height:1.3}
+.kiosk[aria-pressed=true] .awn,.kiosk[aria-pressed=true] .base,.kiosk[aria-pressed=true] .board{border-color:#fff}
+#mind{background:var(--ink);color:#fff;padding:22px max(3vw,14px) 26px}
+#mind .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 44px}
+#mind blockquote{margin:8px 0 0;font-size:clamp(18px,2vw,23px);line-height:1.35}
+#mind table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}#mind td,#mind th{padding:4px 6px;text-align:right;border-bottom:1px solid #fff3;font-weight:400}#mind th{color:#ffd84f}#mind td:first-child,#mind th:first-child{text-align:left;padding-left:0}
+#mind small{font-size:14px;color:#ffe9a0}
+
+/* finding */
+#found{background:var(--red);color:#fff}
+#found .lead{font-size:clamp(18px,2vw,22px);line-height:1.4;margin-top:16px;max-width:60ch}
+.bars{margin:30px 0 0;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:11.5em minmax(0,1fr) 12em;gap:12px;align-items:center}
+.bar .n{font-weight:600;line-height:1.2}.bar .t{height:30px;position:relative}
+.bar i{display:block;height:100%;border-radius:0 5px 5px 0;background:#ffd84f;border:2px solid var(--ink);border-left:0}
+.bar.no i{background:#fff}.bar .m{position:absolute;inset:0 auto 0 8px;color:var(--ink);font-weight:800;line-height:30px}
+.bar .t::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--k);border-left:2px dashed #fff}
+.bar .r{font-size:15px;font-variant-numeric:tabular-nums}
+.key{font-size:15px;margin-top:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:38px}
+.two h3{font-size:22px;margin-bottom:8px}
+
+/* power cut */
+#cut{background:#14121d;color:#fff}
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:28px}
+.note{background:#fff3c9;color:#24305e;padding:20px 14px 14px;font:24px/1.12 "Gochi Hand",cursive;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 0 38px #ffb84a66}
+.note:nth-child(odd){transform:rotate(-1.6deg)}.note:nth-child(even){transform:rotate(1.2deg)}
+.note b{font:600 14px Chivo,sans-serif;color:#6b4a00}
+.tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;margin-top:56px;align-items:center}
+.tell blockquote{margin:0;font:clamp(25px,3vw,36px)/1.12 "Gochi Hand",cursive;color:#ffd84f}
+
+/* play */
+#play{background:var(--tile)}
+.game{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:22px}
+.box{background:#fffdf2;border:3px solid var(--ink);border-radius:12px;padding:18px clamp(12px,2vw,24px) 22px}
+.stat{display:flex;flex-wrap:wrap;gap:6px 26px;margin:8px 0 14px}.stat div{font-size:14px;line-height:1.25}.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.warn b{color:var(--red)}
+.gt{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}.gt th:nth-child(4){width:25%}.gt th:nth-child(3){width:17%}.gt th{font-size:14px;font-weight:600;text-align:left;padding:0 4px 4px}.gt td{padding:4px;border-top:1px solid #0002}
+.gt input{width:100%;max-width:104px;height:44px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:0 8px;font-size:16px}
+.sl{display:grid;gap:4px;margin:14px 0 0}.sl label{font-weight:600;display:flex;justify-content:space-between;gap:10px}.sl input{width:100%;height:38px;accent-color:var(--red)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;margin:6px 0 12px}.chk input{width:22px;height:22px;accent-color:var(--red)}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+#res{margin-top:16px;min-height:4.5em}
+.rank{display:grid;gap:6px;margin-top:12px}.rank div{display:flex;justify-content:space-between;padding:7px 12px;background:#f3e9c8;border-radius:6px;font-variant-numeric:tabular-nums}.rank .me{background:var(--ink);color:#fff;font-weight:800}
+
+#how .two{margin-top:22px}#how p+p,#how p+h3{margin-top:12px}#how h3+p{margin-top:4px}#how .two h3{font-size:18px;margin-bottom:0}
+#how li{margin-bottom:8px}#how ul{padding-left:20px;margin:6px 0 0}
+@media(max-width:940px){.notes{grid-template-columns:repeat(6,minmax(0,1fr))}.note{grid-column:span 2;min-height:160px}.note:nth-child(n+4){grid-column:span 3}.game,#mind .in,.tell{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.note,.note:nth-child(n+4){grid-column:span 3;font-size:21px}.note:last-child{grid-column:span 6}
+.bar{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.bar .t{grid-column:1/-1;grid-row:2;margin-bottom:8px}.sign{font-size:18px}.gt .q{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="street">
+ <div class="in">
+  <div class="top">
+   <div><h1>The alfajor standard</h1>
+    <p>Five Claudes run the same Buenos Aires kiosk while prices roughly triple in 28 days. Two kiosks with no AI do too. Everyone starts out worth 1,000 alfajores, because pesos won't mean the same by the end.</p></div>
+   <div class="price"><span>One alfajor, wholesale</span><b id="alf">$800</b><span id="alfn">It was $800 on day 1</span></div>
+  </div>
+  <div class="ctl">
+   <button class="btn" id="go">Play the month</button>
+   <span id="dayl">Day 1</span>
+   <input type="range" id="day" min="1" max="28" value="1" aria-label="Day of the month">
+   <div class="seg" id="months" role="group" aria-label="Which month"></div>
+  </div>
+  <p id="news" aria-live="off"></p>
+  <div class="row" id="row"></div>
+ </div>
+</header>
+<section id="mind" aria-live="polite"><div class="in" id="mindin"></div></section>
+
+<section id="found" class="band"><div class="in">
+ <h2>The personality changed the jokes, not the business</h2>
+ <p class="lead">Each Claude got a different character: one hates raising prices, one distrusts pesos, one fears an empty till, one lives in a spreadsheet, and one got none. They ended within 58 alfajores of each other every month. All five beat the index card every time.</p>
+ <div class="bars" id="bars"></div>
+ <p class="key">Average worth on day 28, in alfajores, then each of the three months. The dashed line is where everyone started.</p>
+ <div class="two">
+  <div><h3>One number explains most of the gap</h3><p>The index card says: charge 1.6 times today's wholesale price, keep 3 days of stock, no credit. Change the 3 to an 8 and its average goes from 783 to 1,094. That closes 86% of the distance to the Claudes. The 3 was fixed before any Claude played, and it turned out to be the expensive part.</p></div>
+  <div><h3>The mistake was holding pesos</h3><p>The index card kept 62% of its worth in the till, where it shrank every night. The Claudes kept between 27% and 31% and turned the rest into shelves. Even Beto, whose character is afraid of running out of cash.</p></div>
+ </div>
+</div></section>
+
+<section id="cut" class="band"><div class="in">
+ <h2>One power cut, five obituaries</h2>
+ <p style="margin-top:12px">Month 1, day 10. The same cut melts everyone's ice pops. These are the signs they put in the window, word for word.</p>
+ <div class="notes" id="notes"></div>
+ <div class="tell"><blockquote>"I hate this marker pen. Soda's cold, though."</blockquote>
+ <div><h3>Norma's sign, month 2, day 9</h3><p style="margin-top:8px">Norma would rather earn less than raise a price. That morning she raised them anyway: "Wholesale is climbing faster and I have to follow or I can't refill the shelf." The kiosk that really never raised a price shut on day 23 of that month. Norma finished with 1,119.</p></div></div>
+</div></section>
+
+<section id="play" class="band"><div class="in">
+ <h2>Your turn behind the counter</h2>
+ <p style="margin-top:10px">Same street, same luck, same news. Set a rule with the two sliders, or type over any price and order.</p>
+ <div class="game">
+  <div class="box" id="shop"></div>
+  <div class="box"><h3 id="rkh">How you're doing against them</h3><div class="rank" id="rank"></div></div>
+ </div>
+</div></section>
+
+<section id="how" class="band"><div class="in">
+ <h2>What's real here</h2>
+ <div class="two">
+  <div>
+   <h3>The games are recorded</h3><p>15 games, 5 characters over 3 months, 420 decisions, all by Claude. Each keeper was a separate agent that saw one morning at a time and never the formulas or the other kiosks. This page doesn't call an AI. It replays the saved decisions through the simulator, so what you see is worked out again in your browser.</p>
+   <h3>The economy is invented</h3><p>No price, wage or inflation rate here is an official figure or describes a real month. The difficulty was set with fixed rules before any Claude played, and nothing changed afterwards.</p>
+  </div>
+  <div>
+   <h3>What it doesn't prove</h3>
+   <ul><li>Each character played each month once, so small gaps between them may be luck.</li>
+   <li>The rules told them pesos would lose meaning and that stock counted at the end. That is a strong hint.</li>
+   <li>The customers are formulas. In this world full shelves pay off, and a real street has theft, spoilage and suppliers who don't deliver.</li>
+   <li>The index card is a made-up rule, not advice from a real shopkeeper.</li></ul>
+  </div>
+ </div>
+</div></section>
+
+<script src="sim.js"></script>
+<script>
+{
+const $=(i)=>document.getElementById(i),K=Kiosk,n=(x)=>Math.round(x).toLocaleString('en-US'),esc=(t)=>String(t).replace(/[&<>"']/g,(c)=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const WHO=[
+ {id:'claude',name:'Just Claude',sub:'no character',c:'#c4431a'},
+ {id:'norma',name:'Norma',sub:'hates raising prices',c:'#b8327a'},
+ {id:'oscar',name:'Oscar',sub:"doesn't trust pesos",c:'#1c3f94'},
+ {id:'beto',name:'Beto',sub:'fears an empty till',c:'#1f7a5c'},
+ {id:'mica',name:'Mica',sub:'all spreadsheet',c:'#6a3fa0'},
+ {id:'card',name:'Index card',sub:'no AI, one rule',c:'#5b4636',ai:0},
+ {id:'frozen',name:'Frozen prices',sub:'no AI, never raises',c:'#39708f',ai:0},
+];
+const SAYS={card:'1.6 times wholesale. 3 days of stock. No credit.',frozen:"Same prices as day 1. Always."};
+const WHYS={card:'No reasons here. It multiplies the wholesale price by 1.6 and tops the shelves up to three days of sales.',frozen:'It charges the day 1 price every day. Each sale brings in less than it costs to refill the shelf, until the till can\'t cover the bills.'};
+let games=[],runs={},month=1,day=1,who='norma',timer=0,me=null,edit=null;
+
+/* drawings */
+const ITEM={
+ alfajor:(x,y)=>`<g transform="translate(${x} ${y})"><rect x="0" y="4" width="13" height="4" fill="#f7dfa6"/><rect x="0" y="0" width="13" height="5" rx="2.5" fill="#8a4a22"/><rect x="0" y="7" width="13" height="5" rx="2.5" fill="#6d3717"/><rect x="2" y="1" width="6" height="1.4" rx=".7" fill="#c98952"/></g>`,
+ soda:(x,y)=>`<g transform="translate(${x} ${y-6})"><path d="M4 0h5v4c3 2 3 3 3 5v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9c0-2 0-3 3-5z" fill="#e8392f"/><rect x="4" y="0" width="5" height="2.5" fill="#fff"/><rect x="1" y="9" width="11" height="4" fill="#fff"/><rect x="3" y="4" width="1.6" height="12" fill="#ff9d8f"/></g>`,
+ yerba:(x,y)=>`<g transform="translate(${x} ${y-5})"><path d="M0 2 2 0h9l2 2v15H0z" fill="#3f9142"/><path d="M9 0h2l2 2v15H9z" fill="#2c6d30"/><rect x="2" y="6" width="8" height="6" rx="1" fill="#ffe27a"/></g>`,
+ icepop:(x,y)=>`<g transform="translate(${x} ${y-5})"><rect x="5" y="12" width="3" height="6" fill="#e6bd82"/><rect x="1.5" y="0" width="10" height="13" rx="5" fill="#ff7fb0"/><rect x="1.5" y="7" width="10" height="6" rx="3" fill="#ffd14a"/><rect x="3.6" y="2" width="1.6" height="8" rx=".8" fill="#fff" fill-opacity=".6"/></g>`};
+function shelves(stock){let s='';K.IDS.forEach((id,r)=>{const y=[24,60,96,132][r],k=stock[id]?Math.max(1,Math.round(stock[id]/K.GOODS[id].shelf*10)):0;s+=`<rect x="0" y="${y+13}" width="168" height="5" fill="#c98b4e"/><rect x="0" y="${y+18}" width="168" height="3" fill="#2b1613"/>`;for(let i=0;i<k;i++)s+=ITEM[id](5+i*16,y+1)});return s}
+const skin={norma:'#e9b48f',oscar:'#d99b72',beto:'#c98760',mica:'#b97a55',you:'#dba27c'};
+function person(id){
+ const body=(c)=>`<path d="M178 170c0-28 14-38 39-38s39 10 39 38z" fill="${c}"/><path d="M217 132c25 0 39 10 39 38h-20c0-20-6-32-19-38z" fill="#000" fill-opacity=".13"/>`,face=(c)=>`<rect x="208" y="112" width="18" height="24" rx="8" fill="${c}"/><ellipse cx="217" cy="92" rx="25" ry="29" fill="${c}"/><path d="M217 63c14 0 25 13 25 29s-11 29-25 29c9-8 13-18 13-30s-5-22-13-28z" fill="#000" fill-opacity=".07"/>`,eyes=`<circle cx="208" cy="92" r="2.8" fill="#1d1420"/><circle cx="226" cy="92" r="2.8" fill="#1d1420"/><path d="M209 107q8 6 16 0" fill="none" stroke="#1d1420" stroke-width="2.4" stroke-linecap="round"/>`,glass=(c)=>`<g fill="#fff" fill-opacity=".33" stroke="${c}" stroke-width="2.6"><circle cx="207" cy="92" r="8.5"/><circle cx="227" cy="92" r="8.5"/><path d="M215.5 92h3"/></g>`;
+ if(id==='claude')return body('#f7efe0')+`<path d="M209 122h16v14h-16z" fill="#b9b2a6"/><rect x="186" y="62" width="62" height="60" rx="14" fill="#f7efe0" stroke="#1d1420" stroke-width="3"/><rect x="194" y="74" width="46" height="30" rx="8" fill="#1d1420"/><circle cx="207" cy="88" r="4.500" fill="#ffd84f"/><circle cx="227" cy="88" r="4.500" fill="#ffd84f"/><path d="M210 97q7 5 14 0" fill="none" stroke="#ffd84f" stroke-width="2.400" stroke-linecap="round"/><path d="M217 62V50" stroke="#1d1420" stroke-width="3"/><circle cx="217" cy="46" r="6" fill="#e0582c" stroke="#1d1420" stroke-width="2"/><path d="M200 150h34" stroke="#e0582c" stroke-width="5"/>`;
+ if(id==='norma')return body('#f3a6c4')+`<circle cx="217" cy="56" r="15" fill="#d9d5dd"/><ellipse cx="217" cy="84" rx="31" ry="28" fill="#d9d5dd"/>`+face(skin.norma)+`<path d="M192 86c2-20 14-24 25-24s23 4 25 24c-10-4-18-12-25-14-7 2-15 10-25 14z" fill="#eceaf0"/>`+eyes+glass('#b8327a')+`<circle cx="217" cy="140" r="3" fill="#fff"/><circle cx="207" cy="137" r="3" fill="#fff"/><circle cx="227" cy="137" r="3" fill="#fff"/>`;
+ if(id==='oscar')return body('#dfe3ea')+face(skin.oscar)+eyes+`<path d="M217 100c-6-5-17-2-19 6 8 2 14 0 19-3 5 3 11 5 19 3-2-8-13-11-19-6z" fill="#efeae2"/><path d="M190 80c0-18 12-24 27-24s27 6 27 24z" fill="#4b4f58"/><path d="M186 80h54l12 5h-62z" fill="#33363d"/>`;
+ if(id==='beto')return body('#ffd84f')+`<ellipse cx="217" cy="98" rx="30" ry="26" fill="${skin.beto}"/>`+face(skin.beto)+eyes+`<path d="M200 83l10-3M234 83l-10-3" stroke="#3a231a" stroke-width="3.400" stroke-linecap="round"/><path d="M191 92c-3-6-2-14 2-18M243 92c3-6 2-14-2-18" stroke="#3a231a" stroke-width="5" fill="none"/><path d="M206 74q11-8 22-2" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ if(id==='mica')return body('#c5b1e8')+`<path d="M184 128c-6-50 8-74 33-74s39 24 33 74c-12 4-54 4-66 0z" fill="#2a1a22"/>`+face(skin.mica)+`<path d="M191 84c4-22 46-28 52 0-16 0-30-4-36-12-2 6-8 10-16 12z" fill="#2a1a22"/>`+eyes+glass('#1d1420')+`<rect x="226" y="140" width="24" height="30" rx="3" fill="#fff" stroke="#1d1420" stroke-width="2"/><path d="M230 148h16M230 155h16M230 162h10M238 143v24" stroke="#1f7a5c" stroke-width="1.600"/>`;
+ if(id==='card')return `<g transform="rotate(-6 217 100)"><rect x="180" y="66" width="74" height="60" fill="#fffdf2" stroke="#1d1420" stroke-width="2.500"/><path d="M180 78h74" stroke="#e8392f" stroke-width="2"/><path d="M187 89h58M187 99h50M187 109h56M187 118h30" stroke="#24305e" stroke-width="2.600" stroke-linecap="round"/><rect x="204" y="58" width="26" height="14" fill="#ffe27a"/></g>`;
+ if(id==='frozen')return `<path d="M184 72l30-14 38 12v66l-36 14-32-14z" fill="#bfe9f7" stroke="#1d1420" stroke-width="2.500"/><path d="M184 72l32 12v66l-32-14z" fill="#8fd2ea"/><path d="M216 84l36-14v66l-36 14z" fill="#d9f4fb"/><text x="234" y="124" font-family="Chivo,sans-serif" font-weight="800" font-size="24" text-anchor="middle" fill="#1c3f94" transform="rotate(-18 234 116)">$</text><path d="M190 82v30M196 80v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+ return body('#e8392f')+`<path d="M190 96c-4-34 10-44 27-44s31 10 27 44z" fill="#54301d"/>`+face(skin.you)+`<path d="M192 82c6-16 14-18 25-18s20 4 25 18c-14-6-34-6-50 0z" fill="#54301d"/>`+eyes;
+}
+const scene=(id,stock)=>`<svg viewBox="0 0 260 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="260" height="170" fill="#5a332d"/><rect width="260" height="14" fill="#000" fill-opacity=".25"/><path d="M168 0h92v170h-92z" fill="#8f5a43"/><path d="M168 0h5v170h-5z" fill="#2b1613"/>${shelves(stock)}${person(id)}<rect y="160" width="260" height="10" fill="#c98b4e"/></svg>`;
+
+/* replay */
+function replay(){
+ for(const m of [1,2,3]){runs[m]={};
+  for(const g of games.filter(g=>g.month===m)){const s=K.open(m);g.turns.forEach(t=>K.play(s,{prices:Object.fromEntries(K.IDS.map((id,i)=>[id,t.p[i]])),order:Object.fromEntries(K.IDS.map((id,i)=>[id,t.o[i]])),credit:!!t.c}));runs[m][g.keeper]={s,turns:g.turns}}
+  runs[m].card={s:K.run(m,K.card)};runs[m].frozen={s:K.run(m,K.neverRaise())};runs[m].card8={s:K.run(m,K.fixedRule({markup:1.6,cover:8}))}}
+}
+const last=(s)=>s.log[s.log.length-1],end=(id,m)=>last(runs[m][id].s).worth;
+const at=(s,d)=>s.log[Math.min(d,s.log.length)-1];
+
+function street(){
+ const W=K.makeMonth(month).days[day-1];
+ $('street').className=W.weather+(W.cut?' cut':'');
+ $('alf').textContent='$'+n(W.quotes.alfajor);$('alfn').textContent=W.selling?'It was $800 on day 1':'No price today. This was the last list';
+ $('dayl').textContent='Day '+day;$('day').value=day;$('day').setAttribute('aria-valuetext','Day '+day);
+ $('news').textContent=({hot:'Hot day. ',mild:'Mild day. ',rain:'Rain. '})[W.weather]+(W.news.length?W.news.join(' '):W.rent?'Rent is due tonight.':'Prices go up a little, like every morning.');
+ const list=WHO.concat({id:'you',name:me&&me.month===month?'You':'Free corner',sub:me&&me.month===month?'day '+me.s.log.length+' of 28':'could be yours',c:'#ffd84f',l:'#1d1420'});
+ document.querySelectorAll('.kiosk').length||($('row').innerHTML=list.map(k=>`<button class="kiosk" data-k="${k.id}" style="--c:${k.c};${k.l?'--l:'+k.l:''}"><span class="board"></span><span class="awn"></span><span class="win"></span><span class="base"><span class="sign"></span><span class="w"></span></span></button>`).join(''));
+ for(const k of list){
+  const el=document.querySelector(`[data-k="${k.id}"]`),mine=k.id==='you',r=mine?(me&&me.month===month?{s:me.s}:null):runs[month][k.id];
+  el.querySelector('.board').innerHTML=`${k.name}<small>${k.sub}</small>`;
+  let e=null,closed=false,sign=SAYS[k.id],stock={alfajor:0,soda:0,yerba:0,icepop:0};
+  if(r){e=at(r.s,day);if(r.s.shut&&day>=r.s.shut)closed=r.s.shut;if(r.turns)sign=r.turns[day-1].sign;stock=e?(e.day===day?e.stockStart:e.stock):r.s.stock}
+  if(mine)sign=e?(e.day<day?'You haven\'t opened today yet.':'Under new management.'):'Think you can do better? This one is empty.';
+  el.classList.toggle('closed',!!closed);el.setAttribute('aria-pressed',String(who===k.id));
+  const w=el.querySelector('.win');
+  if(!w.firstChild)w.innerHTML='<div></div><span class="shut"><b></b></span>';
+  w.firstChild.innerHTML=scene(k.id,stock);w.querySelector('b').textContent=closed?'Shut on day '+closed:'';
+  const sg=el.querySelector('.sign');sg.textContent=closed?'Closed for good.':sign;sg.classList.toggle('type',k.ai===0||mine);
+  el.querySelector('.w').innerHTML=e?`<b>${n(closed?0:e.worth)}</b>alfajores`:mine?`<b>1,000</b>alfajores to start`:'';
+  el.setAttribute('aria-label',`${k.name}, ${closed?'shut on day '+closed:e?n(e.worth)+' alfajores':'empty'}`);
+ }
+ mind();
+}
+function mind(){
+ const k=WHO.find(x=>x.id===who);if(!k)return;const r=runs[month][who],s=r.s,shut=s.shut&&day>s.shut,e=at(s,day),q=s.month.days[e.day-1];
+ const why=r.turns?'"'+esc(r.turns[day-1].why)+'"':WHYS[who];
+ $('mindin').innerHTML=`<div><small>${esc(k.name)}, month ${month}, day ${e.day}${r.turns?', in its own words':''}</small><blockquote>${shut?`Shut since day ${s.shut}. That evening the till was $${n(-last(s).cash)} short of the bills, and there was nothing left on the shelves to sell.`:why}</blockquote></div>
+ <div><table><thead><tr><th>That morning</th><th>Wholesale</th><th>Charged</th><th>Sold</th><th>Ordered</th></tr></thead><tbody>${K.IDS.map(i=>`<tr><td>${K.GOODS[i].name}</td><td>${q.selling?'$'+n(q.quotes[i]):'none'}</td><td>$${n(e.decision.prices[i])}</td><td>${e.sold[i]}</td><td>${e.decision.order[i]}</td></tr>`).join('')}</tbody></table><p style="font-size:15px;margin-top:8px">${e.cash<0?`The till was $${n(-e.cash)} short that night, so it shut`:`Till that night: $${n(e.cash)}`}${e.decision.credit?'. Selling on credit':''}</p></div>`;
+}
+function bars(){
+ const rows=WHO.map(k=>[k.name,k.id,k.ai!==0]).concat([['Index card, 8 days of stock','card8',false]]).map(([a,id,ai])=>{const f=[1,2,3].map(m=>end(id,m));return{a,ai,id,f,m:f.reduce((x,y)=>x+y)/3}}).sort((a,b)=>b.m-a.m);
+ $('bars').innerHTML=rows.map(r=>`<div class="bar ${r.ai?'':'no'}" style="--k:${1000/1250*100}%"><span class="n">${r.a}</span><span class="t"><i style="width:${r.m/1250*100}%"></i><span class="m" ${r.m?'':'style="color:#fff"'}>${n(r.m)}</span></span><span class="r">${r.m?r.f.map(n).join(' · '):'shut on days '+[1,2,3].map(m=>runs[m][r.id].s.shut).join(', ')}</span></div>`).join('');
+}
+function notes(){$('notes').innerHTML=WHO.slice(0,5).map(k=>`<div class="note">${esc(runs[1][k.id].turns[9].sign)}<b>${k.name}</b></div>`).join('')}
+
+/* play it yourself */
+const rule={markup:55,cover:5,credit:false};
+function propose(){
+ const s=me.s,t=K.today(s),q=t.selling?t.quotes:s.month.days[Math.max(0,s.day-2)].quotes,d={prices:{},order:{}};
+ for(const i of K.IDS){d.prices[i]=Math.round(q[i]*(1+rule.markup/100)/50)*50;
+  const l=s.log.slice(-3),avg=l.length?l.reduce((a,e)=>a+e.sold[i]+e.missed[i],0)/l.length:K.GOODS[i].demand*.8;
+  d.order[i]=t.selling?Math.min(K.GOODS[i].shelf-s.stock[i],Math.max(0,Math.round(avg*(rule.cover+1)-s.stock[i]))):0}
+ edit=d;
+}
+function newGame(m){me={month:m,s:K.open(m),turns:[]};propose();keep()}
+function keep(){try{localStorage.setItem('kiosk-game',JSON.stringify({m:me.month,t:me.turns}))}catch{}}
+function cost(){const t=K.today(me.s);return K.IDS.reduce((a,i)=>a+edit.order[i]*t.quotes[i],0)}
+function shop(msg){
+ const s=me.s,t=K.today(s),l=last(s);
+ if(s.done){const mine=s.shut?0:l.worth;
+  $('shop').innerHTML=`<h3>${s.shut?`You shut on day ${s.shut}`:'The month is over'}</h3><p style="margin:8px 0 14px;font-size:18px">${s.shut?'The till couldn\'t cover the bills that evening. A full shelf doesn\'t pay the rent.':`Your kiosk is worth <b>${n(mine)} alfajores</b>. You started with 1,000.`} ${beaten(mine)}</p><div class="go"><button class="btn" id="again">Play this month again</button><button class="btn alt" id="other">Try month ${me.month%3+1}</button></div>`;
+  $('again').onclick=()=>{newGame(me.month);draw(1)};$('other').onclick=()=>{newGame(me.month%3+1);draw(1)};return}
+ const rent=(7-s.day%7)%7;
+ $('shop').innerHTML=`<h3>Month ${me.month}, day ${s.day} of 28</h3><p style="font-size:15px">${({hot:'Hot day.',mild:'Mild day.',rain:'Rain.'})[t.weather]} ${t.news.join(' ')}</p>
+ <div class="stat"><div><b>$${n(s.cash)}</b>in the till</div><div><b>$${n(t.dailyCost+t.rent)}</b>bills tonight${t.rent?', rent included':''}</div><div><b>${rent?'$'+n(t.rentToday):'tonight'}</b>rent${rent?` in ${rent} day${rent>1?'s':''}, and rising`:''}</div></div>
+ <table class="gt"><thead><tr><th></th><th>Cost</th><th>On shelf</th><th>Your price</th><th>Order</th></tr></thead><tbody>${K.IDS.map(i=>`<tr><td>${K.GOODS[i].name}</td><td>${t.selling?'$'+n(t.quotes[i]):'none'}</td><td>${s.stock[i]}<span class="q"> of ${K.GOODS[i].shelf}</span></td><td><input id="p-${i}" inputmode="numeric" value="${edit.prices[i]}" aria-label="Your price for ${K.GOODS[i].name}"></td><td><input id="o-${i}" inputmode="numeric" value="${edit.order[i]}" ${t.selling?'':'disabled'} aria-label="Order of ${K.GOODS[i].name}"></td></tr>`).join('')}</tbody></table>
+ <div class="sl"><label for="mk">Charge over wholesale <span id="mkv">${rule.markup}%</span></label><input type="range" id="mk" min="0" max="120" step="5" value="${rule.markup}"></div>
+ <div class="sl"><label for="cv">Days of stock to keep <span id="cvv">${rule.cover}</span></label><input type="range" id="cv" min="0" max="12" value="${rule.cover}"></div>
+ <label class="chk"><input type="checkbox" id="cr" ${rule.credit?'checked':''}>Sell on credit. They pay in five days, mostly.</label>
+ <div class="go"><button class="btn" id="open">Open the kiosk</button>${s.log.length?'<button class="btn alt" id="undo">Undo a day</button><button class="btn alt" id="reset">Start over</button>':`<span class="seg" role="group" aria-label="Month to play">${[1,2,3].map(m=>`<button data-m="${m}" aria-pressed="${m===me.month}">Month ${m}</button>`).join('')}</span>`}</div>
+ <p id="bill" style="font-size:15px;margin-top:12px"></p><p id="res" aria-live="polite">${msg||'Orders are paid now and reach the shelf tomorrow. If the till can\'t pay the bills one evening, you shut.'}</p>`;
+ const sum=()=>{const c=cost(),left=s.cash-c;$('bill').innerHTML=c>s.cash?`This order costs <b>$${n(c)}</b>. It will be cut to what's in the till, and then only today's sales can pay the bills.`:`This order costs <b>$${n(c)}</b> and leaves $${n(left)} before today's sales.`};
+ const fill=()=>{propose();for(const i of K.IDS){$('p-'+i).value=edit.prices[i];$('o-'+i).value=edit.order[i]}sum()};
+ $('mk').oninput=(e)=>{rule.markup=+e.target.value;$('mkv').textContent=rule.markup+'%';fill()};
+ $('cv').oninput=(e)=>{rule.cover=+e.target.value;$('cvv').textContent=rule.cover;fill()};
+ $('cr').onchange=(e)=>{rule.credit=e.target.checked};
+ for(const i of K.IDS){$('p-'+i).oninput=(e)=>{edit.prices[i]=Math.max(0,parseInt(e.target.value.replace(/\D/g,''))||0)};$('o-'+i).oninput=(e)=>{edit.order[i]=Math.min(K.GOODS[i].shelf-s.stock[i],Math.max(0,parseInt(e.target.value.replace(/\D/g,''))||0));sum()}}
+ $('open').onclick=()=>{const d={prices:{...edit.prices},order:{...edit.order},credit:rule.credit};me.turns.push(d);const e=K.play(s,d);if(!s.done)propose();keep();
+  const ran=K.IDS.filter(i=>e.missed[i]).map(i=>K.GOODS[i].name.toLowerCase()),melt=e.melted.icepop;
+  draw(e.day,`<b>Day ${e.day}:</b> you sold ${n(K.IDS.reduce((a,i)=>a+e.sold[i],0))} things for $${n(e.takings)} and paid $${n(e.bills)} in bills.${ran.length?` You ran out of ${ran.join(' and ')}, and people noticed.`:''}${melt?` ${melt} ice pops melted overnight.`:''}${e.mood<.85?' The neighbours are annoyed with you.':''}`);$('open')&&$('open').focus({preventScroll:true})};
+ if($('undo')){$('undo').onclick=()=>{const t=me.turns.slice(0,-1);load(me.month,t);draw(Math.max(1,t.length))};$('reset').onclick=()=>{newGame(me.month);draw(1)}}
+ $('shop').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{newGame(+b.dataset.m);draw(1)});
+ sum();
+}
+function load(m,t){me={month:m,s:K.open(m),turns:[]};for(const d of t){if(me.s.done)break;K.play(me.s,d);me.turns.push(d)}if(!me.s.done)propose();keep()}
+function beaten(mine){const c=WHO.filter(k=>k.ai!==0&&end(k.id,me.month)<mine).length;return c===5?'You beat all five Claudes.':c?`You beat ${c} of the five Claudes.`:mine>end('card',me.month)?'You beat the index card, but none of the Claudes.':'The index card did better, and it can\'t even read the news.'}
+function rank(){
+ const d=me.s.log.length,rows=WHO.map(k=>{const s=runs[me.month][k.id].s,e=d?at(s,d):null;return[k.name,d?(s.shut&&d>=s.shut?0:e.worth):1000]}).concat([['You',d?(me.s.shut?0:last(me.s).worth):1000,1]]).sort((a,b)=>b[1]-a[1]);
+ $('rkh').textContent=d?`Alfajores after day ${d}`:'Everyone starts at 1,000';
+ $('rank').innerHTML=rows.map(r=>`<div class="${r[2]?'me':''}"><span>${r[0]}</span><span>${r[1]?n(r[1]):'shut'}</span></div>`).join('');
+}
+function draw(d,msg){month=me.month;day=d;stop();seg();street();shop(msg);rank()}
+
+/* controls */
+function stop(){clearInterval(timer);timer=0;$('go').textContent='Play the month'}
+function seg(){$('months').innerHTML=[1,2,3].map(m=>`<button data-m="${m}" aria-pressed="${m===month}">Month ${m}</button>`).join('');$('months').querySelectorAll('button').forEach(b=>b.onclick=()=>{month=+b.dataset.m;seg();street()})}
+$('go').onclick=()=>{if(timer)return stop();if(day>=28)day=1;else if(!$('go').dataset.on)day=1;$('go').dataset.on=1;street();$('go').textContent='Pause';timer=setInterval(()=>{if(day>=28)return stop();day++;street()},calm?2600:1500)};
+$('day').oninput=(e)=>{stop();$('go').dataset.on=1;day=+e.target.value;street()};
+$('row').onclick=(ev)=>{const b=ev.target.closest('.kiosk');if(!b)return;if(b.dataset.k==='you'){$('play').scrollIntoView();return}who=b.dataset.k;street();if(innerWidth<=640)$('mind').scrollIntoView({block:'nearest'})};
+fetch('games.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(g=>{games=g;replay();day=21;seg();
+ let old=null;try{old=JSON.parse(localStorage.getItem('kiosk-game'))}catch{}
+ try{old&&old.t.length?load(old.m,old.t):newGame(1)}catch{newGame(1)}
+ street();bars();notes();shop();rank();
+}).catch(()=>{$('news').textContent="The saved games didn't load. Reload the page to try again."});
+}
+</script>
+</body>
+</html>
