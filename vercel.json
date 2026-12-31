@@ -1,0 +1,40 @@
+{
+ "rewrites": [
+  {
+   "source": "/research",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/aparece",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/three-quotes-case",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/speaking-room-case",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/apunta-case",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/radar",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/evals",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/atms",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/sinvueltas",
+   "destination": "/index.html"
+  }
+ ]
+}

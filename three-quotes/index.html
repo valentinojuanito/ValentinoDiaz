@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three quotes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#141414,#f1f1ee);--soft:light-dark(#5c5c58,#aaa9a3);--desk:light-dark(#e9e9e7,#232322);--line:light-dark(#cfcfca,#40403d);--red:light-dark(#c81e2b,#ff7a80);--redbg:light-dark(#ffe9ea,#46191d);--yel:#ffe03d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+header{background:var(--yel);color:#141414;padding-block:28px 24px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.02;margin:0 0 10px;font-weight:700;letter-spacing:-.02em}
+header p{margin:0;max-width:62ch;font-size:17px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 14px;letter-spacing:-.015em}
+h3{font-size:18px;margin:0 0 6px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#1450d8,#8db4ff);outline-offset:2px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:20px 0 4px;scrollbar-width:thin}
+nav button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid #141414;background:none;color:#141414;border-radius:3px;white-space:nowrap}
+nav button[aria-pressed=true]{background:#141414;color:var(--yel)}
+.answer{padding-block:24px 20px}
+.answer strong{display:block;font-size:clamp(22px,2.8vw,32px);line-height:1.15;letter-spacing:-.01em;margin-bottom:6px;max-width:34ch}
+.answer p{margin:4px 0;max-width:76ch}
+.work{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;align-items:start;padding-bottom:44px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:0}
+thead th{padding:8px 8px 10px;font-weight:700;line-height:1.2;border-bottom:2px solid var(--ink);overflow-wrap:break-word}
+tbody th{font-weight:400;color:var(--soft);padding:11px 8px 11px 0;width:23%;font-size:15px}
+thead th:first-child{width:23%}
+td button,td span{display:block;width:100%;min-height:44px;padding:10px 8px;text-align:left;background:none;border:0;line-height:1.35;overflow-wrap:break-word}
+td button:hover{background:color-mix(in srgb,var(--yel) 45%,transparent)}
+td button[aria-pressed=true]{background:var(--yel);color:#141414}
+td .red{background:var(--redbg);color:var(--red);font-weight:700}
+td .red[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#151515)}
+td span{color:var(--soft)}
+tr.cost td,tr.cost th{border-top:2px solid var(--ink);border-bottom:0;font-size:18px;color:var(--ink);font-weight:700}
+tr.cost small{display:block;font-weight:500;font-size:13.5px;line-height:1.3}
+.win{background:var(--yel);color:#141414}
+.tabs{display:flex;gap:4px;margin-bottom:10px;overflow-x:auto}
+.tabs button{flex:1 1 0;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;padding:6px 8px;line-height:1.2}
+.tabs button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.note{padding:12px 14px;margin:0 0 10px;background:var(--desk);line-height:1.4}
+.note.bad{background:var(--redbg)}
+.note b{display:block}
+.note button{margin-top:10px;min-height:44px;padding:0 16px;border:0;border-radius:3px;background:var(--ink);color:var(--bg);font-weight:500}
+.desk{background:var(--desk);padding:clamp(10px,2vw,22px)}
+.paper{position:relative;background:#fff;color:#161616;box-shadow:0 1px 3px #0004;max-height:720px;overflow:auto}
+.sheet{position:relative}.sheet img{display:block;width:100%;height:auto}
+.box{position:absolute;background:#ffd400;mix-blend-mode:multiply;box-shadow:0 0 0 3px #ffd400}
+.mail{padding:18px;white-space:pre-wrap;font-size:15px;line-height:1.55;overflow-wrap:break-word}
+.mail div{min-height:1.55em}.mail .q{color:#666;border-left:3px solid #ccc;padding-left:10px}
+mark{background:#ffd400;color:inherit}
+.xl{font-size:14px;min-width:420px}.xl td{border:1px solid #d9d9d9;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xl td:first-child{white-space:normal;width:44%}.xl .hit{background:#ffd400}.xl caption{text-align:left;padding:8px;font-weight:700;color:#256b3c}
+.small{font-size:14.5px;color:var(--soft)}
+section{padding-block:clamp(36px,5vw,64px)}
+.ink{background:#141414;color:#f4f4f0}
+.ink .small{color:#b8b8b1}
+.bars{display:grid;gap:22px;margin-top:26px}
+.bar b{font-weight:500;display:block;margin-bottom:6px}
+.bar div{display:flex;height:46px}
+.bar i{font-style:normal;background:#f4f4f0;color:#141414;display:flex;align-items:center;padding-left:12px;font-weight:700;white-space:nowrap}
+.bar i+i{background:#ff5a63;padding:0;justify-content:center;min-width:34px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.nums b{display:block;font-size:clamp(34px,5vw,54px);line-height:1;letter-spacing:-.03em;margin-bottom:8px}
+.nums p{margin:0;max-width:34ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.two p{margin:0 0 10px;max-width:62ch}
+ul{margin:0;padding-left:20px}li{margin-bottom:9px;max-width:64ch}
+@media(max-width:900px){.work,.two,.nums{grid-template-columns:minmax(0,1fr)}.nums{gap:22px}}
+@media(max-width:600px){table.cmp{font-size:14px}.cmp tbody th,.cmp thead th:first-child{width:24%;font-size:13px;padding-right:5px}.cmp td button,.cmp td span{padding:10px 5px}.cmp thead th{padding:8px 5px;font-size:13.5px}tr.cost td,tr.cost th{font-size:15px}tr.cost small{font-size:13px}.back{display:block!important}}
+.back{display:none;margin-top:12px;min-height:44px;border:1.5px solid var(--ink);background:none;width:100%;border-radius:3px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Three quotes</h1>
+<p>An AI reads three supplier quotes, each in its own format. Then ordinary code goes back to the documents and checks every figure. What it can't back up is marked in red for a person.</p>
+<nav id="cases" aria-label="Purchases"></nav>
+</div></header>
+<main>
+<div class="in">
+<div class="answer" id="answer" aria-live="polite">Loading the quotes…</div>
+<div class="work"><div id="table"></div><div id="viewer"></div></div>
+<p class="small" style="padding-bottom:36px;margin:0">Every company, person and price here is invented. The readings are stored, so opening this page doesn't call an AI.</p>
+</div>
+
+<section class="ink"><div class="in">
+<h2>What happens when the AI reads a figure wrong</h2>
+<p style="max-width:66ch;margin:0">The mistake worth fearing is the one nobody is told about. So mistakes were planted in good readings, one at a time: swapped digits, a price from another line, a forgotten charge, tax the wrong way round.</p>
+<div class="bars">
+<div class="bar"><b>First version, 139 planted mistakes</b><div><i style="width:87.8%">122 caught</i><i style="width:12.2%">17</i></div></div>
+<div class="bar"><b>Tax check rewritten, then tried on 52 phrases it had never seen</b><div><i style="width:90.4%">47 caught</i><i style="width:9.6%">5</i></div></div>
+</div>
+<p class="small" style="margin:14px 0 0;max-width:70ch">Red got through with no warning. In the first version 16 of the 17 were tax read backwards. After the rewrite all 145 planted mistakes are caught, but the fix was made looking at those same documents. That's why the second bar uses new phrases.</p>
+<div class="nums">
+<p><b>368 of 369</b>figures read correctly in 30 documents. The one miss was a subtotal that counted as the printed total. No cost changed.</p>
+<p><b>43</b>correct figures were marked in red anyway. 24 of them are in the two scans.</p>
+<p><b>17 of 30</b>quotes got a cost with nothing for a person to look at. All 17 were right. The rest were held back, with the reason.</p>
+</div>
+</div></section>
+
+<section><div class="in two">
+<div><h2>The hard decision</h2>
+<p>Something has to decide when a number is safe to use. The easy way is to ask the AI how sure it is.</p>
+<p>Here it has to copy the exact words each figure came from. Code then looks for those words in the document, checks that the number is really in them, adds up the pieces against the printed total, and asks about any price left unused. A quote with a red figure can't win until a person has looked at it.</p>
+<p>It costs time: people get asked about figures that were fine. For a purchase, that beats a confident wrong answer.</p></div>
+<div><h2>What still fails</h2>
+<ul>
+<li>“Freight is included in the price; sales tax is not.” The tax check sees “included” and gets it backwards.</li>
+<li>That same check would also have flagged 23 of the 52 new phrases when the reading was right.</li>
+<li>Scans have no text to go back to, so every figure in them goes to a person.</li>
+<li>The documents are invented and tidy, and an AI wrote both the documents and the answer key. Expect worse results on real quotes.</li>
+</ul></div>
+<div><h2>What it does without AI</h2>
+<p>The comparison is plain arithmetic. It takes tax out, turns boxes and pallets into units, rounds up to whole packs, and applies discounts to the goods and not to the delivery.</p>
+<p>When something is missing it doesn't guess. It works out the question to send, and how much room that supplier has left to win.</p></div>
+<div><h2>How the readings were made</h2>
+<p>Claude agents read the documents. They saw each quote but not the answers. A version that calls the Claude API is in the code and hasn't been run yet.</p></div>
+</div></section>
+</main>
+<script>{
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const amt=n=>nf(n,Math.abs(n)>=1e5?0:2);
+const LABEL={discount_pct:'Discount',extra_charges:'Delivery and charges',tax_included:'Tax',delivery_days:'Delivery time',valid_until:'Valid until',printed_total:'Total on paper'};
+let D=[],c,sel,open,looked=new Set();
+const key=q=>c.id+q.id, state=q=>q.state==='check'&&looked.has(key(q))?'ready':q.state;
+const who=q=>q.fields.supplier.v, cur=(q)=>q.fields.currency.v||'';
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+function verdict(){
+  const ready=c.quotes.filter(q=>state(q)==='ready').sort((a,b)=>a.total-b.total), best=ready[0];
+  const rivals=best?c.quotes.filter(q=>state(q)==='check'?q.total<best.total:q.state==='blocked'&&(q.blocked.some(b=>b.field!=='extra_charges')||q.wins_below)):[];
+  return {best,rivals};
+}
+function show(f,v,q){
+  if(v===null)return null;
+  const k=f.split('.').pop();
+  if(k==='unit_price')return cur(q)+' '+amt(v);
+  if(k==='units_per_price')return v===1?'one':nf(v,0);
+  if(k==='quantity_quoted')return nf(v,0);
+  if(k==='discount_pct')return v?v+'%':'none';
+  if(k==='extra_charges')return v?amt(v):'included or free';
+  if(k==='tax_included')return (v?'in the price':'on top')+(q.fields.tax_rate_pct.v?', '+q.fields.tax_rate_pct.v+'%':'');
+  if(k==='delivery_days')return v+' days';
+  if(k==='valid_until')return day(v);
+  return amt(v);
+}
+function rows(){
+  const out=[];
+  for(const i of c.items){const n=c.items.length>1?i.id[0].toUpperCase()+i.id.slice(1)+': ':'';const up=s=>n?n+s:s[0].toUpperCase()+s.slice(1);
+    out.push([`items.${i.id}.unit_price`,up('price as written')],[`items.${i.id}.units_per_price`,up('units per price')],[`items.${i.id}.quantity_quoted`,up('quantity quoted')]);}
+  return out.concat(Object.entries(LABEL));
+}
+function drawAnswer(){
+  const {best,rivals}=verdict(), want=list(c.items.map(i=>`${nf(i.quantity,0)} × ${esc(i.name)}`));
+  const lines=rivals.map(q=>q.state==='blocked'?`<p><b>${esc(who(q))}</b> can't be compared yet. ${esc(q.blocked[0].why)} ${esc(q.blocked[0].ask)}</p>`:`<p><b>${esc(who(q))}</b> looks cheaper, at ${c.currency} ${amt(q.total)}. Look at its red figures first.</p>`);
+  const pend=c.quotes.filter(q=>state(q)==='check');
+  $('#answer').innerHTML=`<p class="small">${esc(c.buyer)} asked for ${want}.</p><strong>${best?`${esc(who(best))} costs least so far: ${c.currency} ${amt(best.total)} without tax.`:'No winner yet. Each quote has a figure that a person should look at.'}</strong>`+(best&&!rivals.length?`<p>${pend.length?`${esc(list(pend.map(who)))} still ${pend.length>1?'have':'has'} red figures, but would cost more even as read.`:'None of the others can beat it.'}</p>`:lines.join(''));
+}
+function drawTable(){
+  const {best}=verdict();
+  $('#table').innerHTML=`<table class="cmp"><thead><tr><th><span style="position:absolute;clip-path:inset(50%)">Figure</span></th>${c.quotes.map(q=>`<th scope="col">${esc(who(q))}</th>`).join('')}</tr></thead><tbody>`+
+  rows().map(([f,l])=>`<tr><th scope="row">${esc(l)}</th>${c.quotes.map((q,n)=>{const x=q.fields[f],t=show(f,x.v,q),block=q.blocked.some(b=>b.field===f||(f==='items.'+c.items[0].id+'.unit_price'&&b.field==='currency')),red=(x.flag&&!looked.has(key(q)))||block;
+    return `<td><button data-q="${n}" data-f="${f}" ${red?'class="red"':''} aria-pressed="${sel?.q===n&&sel?.f===f}">${t===null?'not stated':esc(t)}</button></td>`}).join('')}</tr>`).join('')+
+  `<tr class="cost"><th scope="row">Real cost, no tax</th>${c.quotes.map((q,n)=>{const s=state(q);return `<td><button data-q="${n}" data-f="total" class="${q===best?'win':s==='blocked'||s==='check'?'red':''}" aria-pressed="${sel?.q===n&&sel?.f==='total'}">${q.total===null?'can’t say yet':amt(q.total)}${s==='check'?'<small>look first</small>':q===best?'<small>lowest</small>':''}</button></td>`}).join('')}</tr></tbody></table><p class="small">Press a figure to see where it came from. Red means a person should look. Costs in ${c.currency}.</p>`;
+}
+function paper(q,at){
+  const d=q.doc;
+  if(d.kind==='pdf')return `<div class="sheet"><img src="${esc(d.src)}" width="${d.w}" height="${d.h}" alt="Quote from ${esc(who(q))}">${at.map(b=>`<div class="box" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%"></div>`).join('')}</div>`;
+  if(d.kind==='txt'){const e=(sel&&sel.f!=='total'&&q.fields[sel.f]?.e||'').split(' … ').map(s=>s.trim()).filter(Boolean);
+    return `<div class="mail">${d.lines.map((l,i)=>{let h=esc(l.replace(/^> ?/,''));if(at.includes(i+1)){const p=e.find(x=>l.includes(x));h=p?h.replace(esc(p),m=>`<mark>${m}</mark>`):`<mark>${h}</mark>`}return `<div ${l.startsWith('>')?'class="q"':''}>${h}</div>`}).join('')}</div>`;}
+  return d.sheets.map(s=>`<table class="xl"><caption>${esc(s.name)}</caption>${s.rows.map((r,i)=>`<tr>${r.map((v,j)=>`<td ${at.includes(s.name+'!'+'ABCD'[j]+(i+1))?'class="hit"':''}>${v===null?'':esc(v)}</td>`).join('')}</tr>`).join('')}</table>`).join('');
+}
+function drawViewer(){
+  const q=c.quotes[open], f=sel&&sel.q===open?sel.f:null, x=f&&f!=='total'?q.fields[f]:null, s=state(q);
+  let at=x?x.at:[], note='', bad=false;
+  const flags=Object.entries(q.fields).filter(([,v])=>v.flag), why=[...new Set(flags.map(([,v])=>v.flag))].concat(q.document_flag||[]);
+  const block=q.blocked.find(b=>b.field===f)||(f?.endsWith('unit_price')&&q.blocked.find(b=>b.field==='currency'));
+  if(f==='tax_included')at=at.concat(q.fields.tax_rate_pct.at);
+  if(f==='total'){note=q.sums?`<b>How it adds up</b>${esc(q.sums)}`:`<b>${esc(q.blocked.map(b=>b.why).join(' '))}</b>${esc(q.blocked[0].ask)}`;bad=!q.sums||s==='check';if(q.sums&&s==='check')note+=`<br>${esc(why.join(' '))}`;}
+  else if(block){note=`<b>${esc(block.why)}</b>${esc(block.ask)}`;bad=true}
+  else if(x?.flag){note=`<b>${esc(x.flag)}</b>`+(x.e?`Read from: “${esc(x.e)}”`:'');bad=!looked.has(key(q))}
+  else if(x)note=x.v===null?'<b>The document doesn’t say.</b>It stays empty.':x.e?`<b>Read from</b>“${esc(x.e)}”`:'<b>Nothing in the document mentions one.</b>';
+  else{note=`<b>${esc(q.trap)}</b>`;if(s==='check'){note+=esc(why.join(' '));bad=true}}
+  if(q.state==='check')note+=`<br><button id="look">${looked.has(key(q))?'Mark it as doubtful again':'I looked, the figures are right'}</button>`;
+  $('#viewer').innerHTML=`<div class="tabs">${c.quotes.map((p,n)=>`<button data-tab="${n}" aria-pressed="${n===open}">${esc(who(p))}</button>`).join('')}</div><div class="note ${bad?'bad':''}">${note}</div><div class="desk"><div class="paper" tabindex="0" aria-label="Document">${paper(q,at)}</div></div><button class="back" id="back">Back to the comparison</button>`;
+  const hit=$('.box,mark,.hit'),p=$('.paper');if(hit)p.scrollTop=Math.max(0,hit.offsetTop-160);
+}
+function draw(){drawAnswer();drawTable();drawViewer()}
+function pick(id){c=D.find(x=>x.id===id)||D[0];const {rivals}=verdict();open=Math.max(0,c.quotes.indexOf(rivals[0]||c.quotes.find(q=>q.state==='check')||verdict().best));
+  const q=c.quotes[open],b=q.blocked[0]?.field;sel=b?{q:open,f:b==='currency'?'items.'+c.items[0].id+'.unit_price':b}:null;
+  document.querySelectorAll('#cases button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c.id));draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c)pick(b.dataset.c);
+  else if(b.dataset.f){sel={q:+b.dataset.q,f:b.dataset.f};open=sel.q;drawTable();drawViewer();$(`[data-q="${sel.q}"][data-f="${sel.f}"]`).focus({preventScroll:true});if(innerWidth<=900)$('#viewer').scrollIntoView()}
+  else if(b.dataset.tab){open=+b.dataset.tab;sel=null;drawTable();drawViewer()}
+  else if(b.id==='look'){const k=key(c.quotes[open]);looked.has(k)?looked.delete(k):looked.add(k);draw()}
+  else if(b.id==='back')$('#table').scrollIntoView();
+});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('#cases').innerHTML=D.map(x=>`<button data-c="${x.id}">${esc(x.title)}</button>`).join('');pick('case_01')}).catch(()=>{$('#answer').textContent='The quotes didn’t load. Reload the page to try again.'});
+}</script>
+</body>
+</html>

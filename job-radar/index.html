@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junior job radar</title>
+<meta name="description" content="What startups really ask of people starting out, counted from public job ads on December 31, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150c);--ink:light-dark(#17150c,#f6f1dc);--soft:light-dark(#5b5746,#b9b299);--line:light-dark(#d9d4bf,#3c3826);--hush:light-dark(#cfc9b0,#5a553f);--page:#ffd51f;--pen:light-dark(#c81e2b,#ff6d6d);--link:light-dark(#17150c,#ffd51f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(20px,calc((100% - 1160px)/2))}
+h1{font-size:clamp(33px,4.7vw,52px);line-height:1.03;font-weight:850;font-stretch:88%;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,40px);line-height:1.08;font-weight:800;font-stretch:90%;letter-spacing:-.01em;text-wrap:balance;max-width:24em}
+h3{font-size:19px;line-height:1.3;font-weight:750}
+p{max-width:66ch}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2456e6;outline-offset:2px}
+.hero{background:var(--page);color:#17150c}
+.hero a{color:#17150c}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(28px,4vw,52px);font-weight:600}
+nav b{margin-right:auto;font-size:19px;font-weight:850}
+nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lead{margin-top:20px;font-size:19px;line-height:1.45}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:15px;line-height:1.4;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.two p{margin-top:16px}
+.soft{color:var(--soft)}.small{font-size:15px;line-height:1.5}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(7.5em,10em) minmax(0,1fr);gap:12px;align-items:center;font-size:16px;line-height:1.2}
+.bar .r{display:flex;align-items:center;gap:8px}
+.bar .f{display:flex;gap:2px;height:26px}
+.bar .f i{display:block;background:var(--hush);border-radius:0 4px 4px 0}
+.bar .f i.hot{background:var(--pen)}
+.bar .f i+i{border-radius:0 4px 4px 0}
+.bar b{white-space:nowrap}
+.rule{border-top:1px solid var(--line)}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) auto auto;gap:12px;margin-block:26px 14px;align-items:center}
+input[type=search],select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:16px Archivo,system-ui,sans-serif}
+.chk{display:flex;gap:10px;align-items:center;min-height:46px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#c81e2b}
+.jobs{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.jobs li{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.2fr);gap:4px 24px;padding-block:14px;border-bottom:1px solid var(--line);line-height:1.35}
+.jobs a{font-weight:700}
+.jobs .c{color:var(--pen);font-weight:600}
+.more{margin-top:20px;min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font:700 16px Archivo,system-ui,sans-serif;cursor:pointer}
+.more:hover{background:var(--ink);color:var(--bg)}
+.meth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:32px}
+.meth p{margin-top:8px}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:16px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td+td,th+th{text-align:right;white-space:nowrap}
+@media(max-width:820px){.top,.two,.meth{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:1fr 1fr}form>:first-child,form>:nth-child(2){grid-column:1/-1}.jobs li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){form{grid-template-columns:1fr}.bar{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero band">
+<nav><b>Junior job radar</b><a href="#who">Who takes beginners</a><a href="#ads">The ads</a><a href="#method">Method</a></nav>
+<div class="top">
+<div><h1 id="h1">How many startup jobs take beginners?</h1>
+<p class="lead" id="lead">Counted from public startup job ads.</p></div>
+<figure><svg id="sheet" viewBox="0 0 540 470" role="img" aria-label="A page of one hundred small job ads. The ones that take beginners are circled in red."></svg><figcaption id="cap"></figcaption></figure>
+</div>
+</header>
+<main>
+<section class="band two" id="who"><div><h2 id="h2a"></h2><p id="p2a"></p><p class="small soft" id="n2a"></p></div><div class="bars" id="catch"></div></section>
+<section class="band two rule"><div><h2 id="h2b"></h2><p id="p2b"></p><p class="small soft" id="n2b"></p></div><div class="bars" id="years"></div></section>
+<section class="band rule" id="ads"><h2>The beginner ads, one by one</h2><p style="margin-top:14px">Each one links to the original. The page keeps the labels, not the text of the ad.</p>
+<form id="f"><input type="search" id="q" placeholder="Search a title, company or city" aria-label="Search the ads"><select id="fs" aria-label="Kind of work"></select><label class="chk"><input type="checkbox" id="clean">No catch</label><label class="chk"><input type="checkbox" id="rem">Remote</label></form>
+<p class="small soft" id="count" aria-live="polite"></p><ul class="jobs" id="list"></ul><button class="more" id="more" type="button">Show more</button></section>
+<section class="band rule" id="method"><h2>How it counts, and how often it is wrong</h2>
+<div class="meth" id="meth"></div><table id="score" style="max-width:760px;margin-top:36px"></table></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),pct=(a,b)=>Math.round(100*a/b)+'%';
+const FAM={engineering:'Engineering',ai_research:'AI and research',hardware_science:'Hardware and science',product_design:'Product and design',sales_growth:'Sales and growth',customer_deploy:'Customers and rollout',operations:'Operations',other:'Everything else'};
+const CATCH={years:'2 or more years of experience',work_permit:'Already allowed to work there',advanced_degree:'A master’s or PhD, done or under way',language:'Fluent German or another language',senior_title:'A senior or lead title'};
+const SHORT={years:a=>'asks '+a.min_years+'+ years',work_permit:()=>'needs a work permit',advanced_degree:()=>'needs a master’s or PhD',language:()=>'needs another language',senior_title:()=>'senior title'};
+const RING=['M-7,10 C-9,-6 20,-10 40,-7 S57,8 54,22 S30,42 8,38 S-11,16 2,-4 S24,-13 36,-9','M4,-6 C28,-14 58,-6 56,14 S34,41 12,39 S-12,26 -7,8 S12,-9 26,-10','M50,-2 C62,14 50,38 24,40 S-11,28 -7,10 S20,-12 44,-6 S58,6 57,12'];
+const bar=(l,n,m,hot,t)=>`<div class="bar"><span>${l}</span><span class="r"><span class="f" style="width:${74*n/m}%"><i class="${hot?'hot':''}" style="width:100%"></i></span><b>${t||n}</b></span></div>`;
+fetch('data.json').then(r=>r.json()).then(d=>{
+const J=d.junior,N=n=>n.toLocaleString('en'),day=new Date(d.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),per=Math.max(1,Math.round(100*J/d.roles));
+$('h1').textContent=`Only ${per} in 100 startup jobs invite beginners`;
+$('lead').textContent=`On ${day}, ${d.startups} startups had ${N(d.roles)} open roles. ${J} of those ads say they take people starting out.`;
+/* one hundred little ads, seeded so that they stay put */
+{let r=7,q='';const rnd=()=>(r=(r*16807)%2147483647)/2147483647,pick=[46,72,18,61,33,87,5,94].slice(0,per);
+for(let k=0;k<100;k++){const x=8+(k%10)*53,y=10+(k/10|0)*46,on=pick.includes(k);q+=`<g transform="translate(${x},${y})"><rect x="0" y="0" width="${26+rnd()*20}" height="7" fill="#17150c"/>`+[12,18,24,30].map((h,i)=>`<rect x="0" y="${h}" width="${i==3?14+rnd()*24:40+rnd()*7}" height="2.6" fill="#17150c" opacity=".5"/>`).join('')+'</g>';if(on)q+=`<path transform="translate(${x},${y})" d="${RING[pick.indexOf(k)%3]}" fill="none" stroke="#c81e2b" stroke-width="4.5" stroke-linecap="round"/>`}
+$('sheet').innerHTML='<rect width="540" height="470" fill="#fff"/><g>'+q+'</g>'}
+$('cap').textContent=`Each block is one ad in a hundred. Circled: the ${per} that invite beginners.`;
+const C=Object.entries(d.catches).sort((a,b)=>b[1].ads-a[1].ads),yr=d.catches.years?.ads||0,free=J-d.with_catch,mc=Math.max(free,...C.map(c=>c[1].ads));
+$('h2a').textContent=`“Junior, two years required” is real, but it is ${yr} of ${J} ads`;
+$('p2a').textContent=`${free} of the ${J} beginner ads have none of the catches this page looks for. The other ${d.with_catch} have at least one, and the most common is ${{work_permit:'the right to work in the country',advanced_degree:'a master’s or a PhD',language:'another language',years:'experience',senior_title:'a senior title'}[C[0][0]]}.`;
+$('n2a').textContent=`One ad can have more than one catch. A few startups post several similar ads: the ${C[0][1].ads} ads at the top come from ${C[0][1].startups} startups.`;
+$('catch').innerHTML=bar('No catch',free,mc)+C.map(([k,v])=>bar(CATCH[k],v.ads,mc,1)).join('');
+const Y=[['0-1','0 to 1 year'],['2','2 years'],['3-4','3 or 4'],['5-7','5 to 7'],['8+','8 or more']],my=Math.max(...Y.map(y=>d.all_years[y[0]]||0)),ask=d.roles-(d.all_years.none||0),low=d.all_years['0-1']||0;
+$('h2b').textContent=`Everyone else wants years`;
+$('p2b').textContent=`${N(ask)} of the ${N(d.roles)} ads name a number of years. ${pct(ask-low,ask)} of those ask for two or more, and ${pct((d.all_years['5-7']||0)+(d.all_years['8+']||0),ask)} ask for five or more.`;
+$('n2b').textContent=`Fixed rules read this number, not the AI. They matched the control reading in ${d.check.rules.years} of ${d.check.rules.n} ads.`;
+$('years').innerHTML=Y.map(([k,l])=>bar(l,d.all_years[k]||0,my,k!='0-1',N(d.all_years[k]||0))).join('');
+$('fs').innerHTML='<option value="">All kinds of work</option>'+Object.entries(d.family).map(([k,n])=>`<option value="${k}">${FAM[k]} (${n})</option>`).join('');
+let max=20;const draw=()=>{const q=$('q').value.toLowerCase(),L=d.ads.filter(a=>(!q||(a.title+' '+a.name+' '+a.location).toLowerCase().includes(q))&&(!$('fs').value||a.family===$('fs').value)&&(!$('clean').checked||!a.catches.length)&&(!$('rem').checked||a.remote));
+$('count').textContent=L.length?`${L.length} ${L.length===1?'ad':'ads'}`:'No ads match. Try fewer filters.';
+$('list').innerHTML=L.slice(0,max).map(a=>`<li><span><a href="${esc(/^https:\/\//.test(a.url)?a.url:'#')}" target="_blank" rel="noopener">${esc(a.title)}</a><br>${esc(a.name)}</span><span class="soft">${esc(a.location)}</span><span class="${a.catches.length?'c':'soft'}">${a.catches.length?esc(a.catches.map(c=>SHORT[c](a)).join(', ')):'No catch found'}</span></li>`).join('');
+$('more').hidden=L.length<=max};
+$('f').addEventListener('input',()=>{max=20;draw()});$('f').addEventListener('submit',e=>e.preventDefault());$('more').addEventListener('click',()=>{max+=40;draw()});draw();
+const a=d.check.ai,u=d.check.rules,M=[
+['Where the ads come from',[`The monthly “Who is hiring?” threads on Hacker News link to company job boards. Every board on Greenhouse, Lever or Ashby with 100 open jobs or fewer was read through its public feed on ${day}. This page is a snapshot of that day.`,`${d.left_out} organisations are left out because they are nonprofits, government contractors, listed companies or not startups at all. The same role posted twice counts once.`]],
+['Who read them',[`An AI read each beginner ad in full and labelled it (${d.read_by_ai} of the ${J} here).`,`A second AI then read ${a.n} ads without seeing those labels. No person has checked them yet, and two readings by the same kind of AI can share a mistake.`]],
+['What it can’t tell you',[`An ad counts as a beginner ad only if it says so. ${N(d.all_years.none||0)} of the ${N(d.roles)} never mention years, and some of those may take beginners too.`,`This is one group of startups: the ones that hire on Hacker News, mostly in tech and mostly in the United States. It is not every startup.`,`An open ad is not always a real opening, and an ad without a catch can still turn beginners down.`]]];
+$('meth').innerHTML=M.map(m=>`<div><h3>${m[0]}</h3>${m[1].map(p=>`<p class="small">${esc(p)}</p>`).join('')}</div>`).join('');
+$('score').innerHTML=`<thead><tr><th>Same answer as the control reading</th><th>AI</th><th>Rules</th></tr></thead><tbody>`+[['Does it take beginners?','junior'],['Is there any catch?','any_catch'],['Exactly the same catches','all_catches'],['Years of experience','years'],['Kind of work','family']].map(([l,k])=>`<tr><td>${l}</td><td>${a[k]} of ${a.n}</td><td>${u[k]} of ${u.n}</td></tr>`).join('')+'</tbody>';
+}).catch(()=>{$('lead').textContent='The data did not load. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
