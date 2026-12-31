@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mentiroso truco</title>
+<meta name="description" content="Play truco, Argentina's lying card game, against an AI that taught itself to bluff. After every hand it confesses.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2747d0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232747d0'/><path d='M4 11h24v10H4z' fill='%23c98544' stroke='%2317171c' stroke-width='2'/><path d='M12 11v10M20 11v10' stroke='%2317171c' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mentiroso</h1>
+  <p>This AI taught itself to lie by playing truco, Argentina's bluffing card game, against itself. Beat it to 15. After every hand it confesses.</p>
+</header>
+
+<main id="table">
+  <section class="score" aria-label="Score, first to 15">
+    <div><b>You</b><span id="tallyMe" class="tally"></span><strong id="scoreMe">0</strong></div>
+    <div><b>Machine</b><span id="tallyAi" class="tally"></span><strong id="scoreAi">0</strong></div>
+  </section>
+
+  <div class="col">
+  <section class="rival">
+    <div id="face"></div>
+    <p id="bubble" class="bubble" aria-live="polite" hidden></p>
+    <div id="aiCards" class="fan small"></div>
+  </section>
+
+  <section class="rounds" id="rounds" aria-label="Cards on the table"></section>
+  </div>
+
+  <div class="col">
+
+  <section class="mine">
+    <p id="say" class="say" aria-live="polite">Shuffling…</p>
+    <div id="myCards" class="fan"></div>
+    <p id="odds" class="odds"></p>
+    <div id="actions" class="actions"></div>
+  </section>
+
+  <section id="reveal" class="reveal" hidden aria-live="polite"></section>
+
+  <section id="intro" class="intro">
+    <h2>Truco in 30 seconds</h2>
+    <ol>
+      <li><b>Win two of three rounds.</b> You get three cards and the stronger card takes the round. The order is odd, so every card tells you how much of the deck it beats.</li>
+      <li><b>Say "truco"</b> to raise the hand from 1 point to 2. Raises go on to 3 and 4. The other side accepts or gives up the points.</li>
+      <li><b>Say "envido"</b> before your first card for a side bet: two cards of one suit count 20 plus their numbers. Figures count zero.</li>
+      <li><b>You can say either one holding nothing.</b> So can the machine. It counts as a lie when the caller has less than one chance in three.</li>
+    </ol>
+    <button id="deal" class="go">Deal me in</button>
+  </section>
+  </div>
+</main>
+
+<nav class="tools"><button id="howBtn">How to play</button><button id="orderBtn" aria-expanded="false" aria-controls="order">Card order</button><button id="oddsBtn" aria-pressed="true">My odds: on</button><button id="newBtn">New game</button></nav>
+<section id="order" class="order" hidden><h2>Strongest to weakest</h2><div id="orderList"></div></section>
+
+<section class="band learn">
+  <h2>Nobody told it to lie</h2>
+  <div class="two">
+    <div>
+      <p>It started out playing at random, against itself. After each hand it asked what every other choice would have paid, and leaned a little towards the ones it regretted not making. After 49 million deals it was raising with terrible cards, and nobody had shown it how.</p>
+      <p>There's a reason. If you only raise with good cards, the other side folds and you win almost nothing. Lying now and then is what gets the good hands paid.</p>
+      <p>The odd part: it lies with its worst cards and stays quiet with the middling ones. Middling cards can still win if nobody raises. Terrible ones have nothing to lose.</p>
+      <p>The method is counterfactual regret minimization, from the same family used for poker. The result is a table of about 507,000 situations that runs in your browser. There is no server and no language model.</p>
+    </div>
+    <figure><div class="bars"><h3>How often it opens with "truco", by how good its cards are</h3><div id="lieChart"></div></div><figcaption>First-round turns, 10,622 of them, playing against itself. A hand's strength is how often it would win with all the cards face up.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band peek">
+  <h2>It can't see your cards</h2>
+  <div class="two">
+    <p>The machine receives a list of what it's allowed to know: its own cards, the cards on the table and what was said. Your hand is not on the list. You can check it here: this takes the last hand, swaps your hidden cards for others and asks the machine every question again.</p>
+    <div><button id="swap" class="go">Swap my cards 500 times</button><p id="swapOut" aria-live="polite">Play one hand first.</p></div>
+  </div>
+</section>
+
+<section class="band proof">
+  <h2>How good is it?</h2>
+  <div class="two">
+    <div>
+      <div class="bars"><h3>Points won per 100 hands, against three simple players</h3>
+        <div class="hb"><span>Plays at random</span><i style="--w:100%"></i><b>+88</b></div>
+        <div class="hb"><span>Always raises, never folds</span><i style="--w:69%"></i><b>+61</b></div>
+        <div class="hb"><span>Only bets when ahead</span><i style="--w:19%"></i><b>+17</b></div>
+      </div>
+      <p class="note">It wins 79%, 71% and 58% of full games to 15. Each pair of players got 72,000 to 80,000 hands, and every deal was played twice with the seats swapped, so nobody got the better cards.</p>
+    </div>
+    <div>
+      <b class="big">+13</b>
+      <p>points per 100 hands is what lying is worth. Two new players learned against each other from scratch, one of them forbidden to raise unless it was ahead. Then they played 12 million hands, and the one that could lie came out on top.</p>
+      <p>Against a copy of itself, 1 in 5 of its calls is a lie. The copy folds to 37% of its false trucos and 60% of its false envidos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band fails">
+  <h2>What it still gets wrong</h2>
+  <dl>
+    <div><dt>A perfect opponent would beat it</dt><dd>Someone who knew its whole table by heart would win about 46 points per 100 hands, give or take 4. That was measured on 40 random hands, played from both seats.</dd></div>
+    <div><dt>It squints</dt><dd>It groups similar hands together to fit in a browser, so it misses clues. If your envido gives away a card, it may not notice.</dd></div>
+    <div><dt>It barely looks at the score</dt><dd>It plays every hand to win points. At 14 to 14 it plays much as it does at 0 to 0, except that it won't fold the point that loses the game.</dd></div>
+    <div><dt>It doesn't learn from you</dt><dd>Lie to it ten times in a row and it will trust you as much as before.</dd></div>
+    <div><dt>No people in the numbers</dt><dd>Everything above was measured against programs. How it does against good human players is still unknown.</dd></div>
+  </dl>
+</section>
+<footer class="band"><p>Built by <a href="https://valentino-diaz.vercel.app" target="_blank" rel="noopener">Valentino Díaz</a> in Buenos Aires. Two-player truco to 15, without flor (the three-of-a-suit bonus). Nothing you do here leaves your browser.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

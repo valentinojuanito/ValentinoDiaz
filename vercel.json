@@ -33,6 +33,10 @@
    "destination": "/index.html"
   },
   {
+   "source": "/mentiroso",
+   "destination": "/index.html"
+  },
+  {
    "source": "/evals",
    "destination": "/index.html"
   },
